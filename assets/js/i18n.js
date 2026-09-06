@@ -1,0 +1,117 @@
+/*!
+ * ABRA TECH — lightweight i18n layer.
+ * Default language: English. Switchable to French.
+ * Pattern: data-i18n="key" on any element swaps textContent; data-i18n-placeholder="key"
+ * swaps the placeholder attribute. Translations are looked up from I18N_DICT below.
+ * Persisted via localStorage ("abratech-lang") so it survives page navigation.
+ */
+(function () {
+  'use strict';
+
+  var DICT = {
+    en: {
+      nav_home: 'Home', nav_products: 'Products', nav_categories: 'Categories',
+      nav_deals: 'Deals', nav_reviews: 'Reviews', nav_contact: 'Contact', nav_newsletter: 'Newsletter',
+      search_placeholder: 'Search for a product...', cart_label: 'Cart',
+      theme_toggle: 'Light / dark mode',
+      hero_eyebrow: 'Premium tech, Morocco price',
+      hero_title_1: 'The tech you want,', hero_title_2: 'delivered to your door.',
+      hero_lead: 'Laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories — genuine products, 1-year warranty, fast delivery all over Morocco.',
+      hero_cta_shop: 'Shop now', hero_cta_deals: 'See deals',
+      hero_stat_products: 'Products', hero_stat_rating: 'Average rating', hero_stat_delivery: 'Delivery',
+      cat_eyebrow: 'Categories', cat_title: 'Browse by Category', cat_seeall: 'See all categories',
+      cat_page_title: 'Browse all categories', cat_page_lead: 'From laptops to accessories, find what you need at ABRA TECH.',
+      featured_eyebrow: 'Selection', featured_title: 'Most popular', see_all: 'See all',
+      flash_eyebrow: 'Flash Sale', flash_title: 'Flash Sale', flash_sub: 'Limited-time offers', deals_seeall: 'See all deals',
+      time_hours: 'Hours', time_min: 'Min', time_sec: 'Sec',
+      reviews_eyebrow: 'Customer reviews', reviews_title: 'What our customers say', reviews_seeall: 'See all reviews',
+      verified_customer: 'Verified customer',
+      trust_delivery_title: 'Fast delivery', trust_delivery_sub: 'All over Morocco',
+      trust_warranty_title: 'Official warranty', trust_warranty_sub: 'On every product',
+      trust_pay_title: 'Flexible payment', trust_pay_sub: 'Cash on delivery, transfer, WhatsApp',
+      trust_support_title: 'WhatsApp support', trust_support_sub: 'Fast replies, every day',
+      newsletter_title: 'Be the first to know about our offers',
+      newsletter_lead: 'Subscribe to get new arrivals and exclusive promos.',
+      newsletter_cta: 'Subscribe', newsletter_placeholder: 'Your email',
+      footer_about: 'ABRA TECH sells laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories — brand new, with warranty, delivered all over Morocco.',
+      footer_links: 'Quick links', footer_categories: 'Categories', footer_newsletter: 'Newsletter',
+      footer_rights: 'All rights reserved.',
+      footer_strip_msg: 'Fast delivery all over Morocco · Cash on delivery available',
+      add_to_cart: 'Add to cart', view_product: 'View', order_whatsapp: 'Order directly via WhatsApp',
+    },
+    fr: {
+      nav_home: 'Accueil', nav_products: 'Produits', nav_categories: 'Catégories',
+      nav_deals: 'Promos', nav_reviews: 'Avis', nav_contact: 'Contact', nav_newsletter: 'Newsletter',
+      search_placeholder: 'Chercher un produit...', cart_label: 'Panier',
+      theme_toggle: 'Mode clair / sombre',
+      hero_eyebrow: 'Tech premium, prix Maroc',
+      hero_title_1: 'La tech que tu veux,', hero_title_2: 'livrée chez toi.',
+      hero_lead: 'Laptops, écrans, Smart TV, PC de bureau, montres connectées, consoles et accessoires — produits authentiques, garantie 1 an, livraison rapide dans tout le Maroc.',
+      hero_cta_shop: 'Acheter maintenant', hero_cta_deals: 'Voir les promos',
+      hero_stat_products: 'Produits', hero_stat_rating: 'Note moyenne', hero_stat_delivery: 'Livraison',
+      cat_eyebrow: 'Catégories', cat_title: 'Parcourir par catégorie', cat_seeall: 'Voir toutes les catégories',
+      cat_page_title: 'Toutes les catégories', cat_page_lead: 'Des laptops aux accessoires, trouvez ce qu\'il vous faut chez ABRA TECH.',
+      featured_eyebrow: 'Sélection', featured_title: 'Les plus populaires', see_all: 'Voir tout',
+      flash_eyebrow: 'Flash Sale', flash_title: 'Flash Sale', flash_sub: 'Offres limitées dans le temps', deals_seeall: 'Voir toutes les promos',
+      time_hours: 'Heures', time_min: 'Min', time_sec: 'Sec',
+      reviews_eyebrow: 'Avis clients', reviews_title: 'Ce que disent nos clients', reviews_seeall: 'Voir tous les avis',
+      verified_customer: 'Client vérifié',
+      trust_delivery_title: 'Livraison rapide', trust_delivery_sub: 'Partout au Maroc',
+      trust_warranty_title: 'Garantie officielle', trust_warranty_sub: 'Sur tous les produits',
+      trust_pay_title: 'Paiement flexible', trust_pay_sub: 'Livraison, virement, WhatsApp',
+      trust_support_title: 'Support WhatsApp', trust_support_sub: 'Réponse rapide, tous les jours',
+      newsletter_title: 'Soyez le premier informé de nos offres',
+      newsletter_lead: 'Inscrivez-vous pour recevoir les nouveautés et les promos exclusives.',
+      newsletter_cta: "S'abonner", newsletter_placeholder: 'Votre email',
+      footer_about: 'ABRA TECH vend des laptops, écrans, Smart TV, PC de bureau, montres connectées, consoles et accessoires — neufs, garantis, livrés partout au Maroc.',
+      footer_links: 'Liens rapides', footer_categories: 'Catégories', footer_newsletter: 'Newsletter',
+      footer_rights: 'Tous droits réservés.',
+      footer_strip_msg: 'Livraison rapide dans tout le Maroc · Paiement à la livraison disponible',
+      add_to_cart: 'Ajouter au panier', view_product: 'Voir', order_whatsapp: 'Commander directement via WhatsApp',
+    },
+  };
+
+  var SUPPORTED = ['en', 'fr'];
+
+  function getLang() {
+    var saved = localStorage.getItem('abratech-lang');
+    return SUPPORTED.indexOf(saved) !== -1 ? saved : 'en';
+  }
+
+  function applyLang(lang) {
+    if (SUPPORTED.indexOf(lang) === -1) lang = 'en';
+    var dict = DICT[lang] || DICT.en;
+
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', 'ltr');
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-placeholder');
+      if (dict[key]) el.setAttribute('placeholder', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-title');
+      if (dict[key]) el.setAttribute('title', dict[key]);
+    });
+    document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
+      btn.classList.toggle('is-active', btn.getAttribute('data-lang-switch') === lang);
+    });
+
+    localStorage.setItem('abratech-lang', lang);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    applyLang(getLang());
+    document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyLang(btn.getAttribute('data-lang-switch'));
+      });
+    });
+  });
+
+  window.ABRATECH_I18N = { applyLang: applyLang, getLang: getLang, dict: DICT };
+})();
