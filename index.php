@@ -208,7 +208,75 @@ require __DIR__ . '/includes/header.php';
 </script>
 <?php endif; ?>
 
-<!-- Editorial About Section (distinct signature card matching Review card spirit) -->
+<!-- Categories with Crisp Transparent Cutouts & Unique Hover Animations -->
+<section class="section">
+  <div class="container">
+    <div class="section__head reveal">
+      <div>
+        <span class="eyebrow"><?= icon_3d('grid', 15) ?> <span data-i18n="cat_eyebrow">Categories</span></span>
+        <h2 data-i18n="cat_title">Browse by Category</h2>
+      </div>
+      <a class="btn btn--ghost btn--sm" data-i18n="cat_seeall" href="<?= page_url('categories.php') ?>">See all categories</a>
+    </div>
+    <div class="cat-grid cat-grid--banner">
+      <?php foreach ($categories as $cat):
+        $meta = $categoryBanner[$cat['slug']] ?? ['img' => $cat['image'], 'c1' => '#1e222b', 'c2' => '#0e1015', 'glow' => 'rgba(255,138,30,0.3)', 'desc' => ''];
+        $imgSrc = isset($categoryBanner[$cat['slug']]) ? asset('img/hero/' . $meta['img']) : asset('img/products/' . $meta['img']);
+      ?>
+        <a class="cat-banner cat-banner--<?= h($cat['slug']) ?> reveal" href="<?= category_url($cat['slug']) ?>" style="--c1: <?= h($meta['c1']) ?>; --c2: <?= h($meta['c2']) ?>; --cat-glow: <?= h($meta['glow'] ?? 'rgba(255,138,30,0.3)') ?>;">
+          <span class="cat-banner__glow"></span>
+          <span class="cat-banner__sheen" aria-hidden="true"></span>
+          <div class="cat-banner__text">
+            <span class="cat-banner__count"><?= (int)$cat['count'] ?> products</span>
+            <h3><?= h($meta['label'] ?? $cat['name']) ?></h3>
+            <?php if (!empty($meta['desc'])): ?><span class="cat-banner__desc"><?= h($meta['desc']) ?></span><?php endif; ?>
+            <span class="cat-banner__link">Shop now <?= icon_3d('arrow-right', 15) ?></span>
+          </div>
+          <div class="cat-banner__media">
+            <img class="cat-banner__img" src="<?= $imgSrc ?>" alt="<?= h($meta['label'] ?? $cat['name']) ?>" loading="lazy" decoding="async">
+          </div>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- Flash Sale with Animated Live Pulse Promo Badge -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="flash">
+      <div class="flash__head reveal">
+        <div class="flash__title">
+          <div class="promo-pulse" aria-hidden="true">
+            <span class="promo-pulse__ring"></span>
+            <span class="promo-pulse__ring promo-pulse__ring--2"></span>
+            <span class="promo-pulse__core">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="12" cy="12" r="3.4" fill="currentColor"/>
+              </svg>
+            </span>
+          </div>
+          <div>
+            <span class="promo-live-pill" data-i18n="flash_live">LIVE OFFER</span>
+            <h3 style="margin:2px 0 0;" data-i18n="flash_title">Flash Sale</h3>
+          </div>
+        </div>
+        <div class="countdown" data-countdown>
+          <div><b data-h>00</b><span data-i18n="time_hours">Hours</span></div>
+          <div><b data-m>00</b><span data-i18n="time_min">Min</span></div>
+          <div><b data-s>00</b><span data-i18n="time_sec">Sec</span></div>
+        </div>
+        <a class="btn btn--primary btn--sm" data-i18n="deals_seeall" href="<?= page_url('deals.php') ?>">See all deals</a>
+      </div>
+      <div class="prod-grid">
+        <?php foreach ($flash as $p): include __DIR__ . '/includes/partials/product-card.php'; endforeach; ?>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial About Card -->
 <section class="section about-section" id="about">
   <div class="container">
     <div class="about-card reveal">
@@ -228,92 +296,15 @@ require __DIR__ . '/includes/header.php';
           <span class="about-card__chip-dot"></span>
           <b data-i18n="about_signature">ABRA TECH Studio</b>
           <span class="about-card__sep">&middot;</span>
-          <span data-i18n="about_location">Agadir, Morocco</span>
+          <a href="<?= page_url('about.php') ?>" class="about-card__more"><span data-i18n="about_learn_more">Read our story</span> <?= icon_3d('arrow-right', 14) ?></a>
         </div>
       </div>
 
       <div class="about-card__stats">
-        <div class="about-stat">
-          <b>80+</b>
-          <span data-i18n="about_stat_products">Curated Products</span>
-        </div>
-        <div class="about-stat">
-          <b>1,200+</b>
-          <span data-i18n="about_stat_clients">Satisfied Clients</span>
-        </div>
-        <div class="about-stat">
-          <b>4.8/5</b>
-          <span data-i18n="about_stat_rating">Customer Rating</span>
-        </div>
+        <div class="about-stat"><b>80+</b><span data-i18n="about_stat_products">Curated Products</span></div>
+        <div class="about-stat"><b>1,200+</b><span data-i18n="about_stat_clients">Satisfied Clients</span></div>
+        <div class="about-stat"><b>4.8/5</b><span data-i18n="about_stat_rating">Customer Rating</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- Categories -->
-<section class="section">
-  <div class="container">
-    <div class="section__head reveal">
-      <div>
-        <span class="eyebrow"><?= icon_3d('grid', 15) ?> <span data-i18n="cat_eyebrow">Categories</span></span>
-        <h2 data-i18n="cat_title">Browse by Category</h2>
-      </div>
-      <a class="btn btn--ghost btn--sm" data-i18n="cat_seeall" href="<?= page_url('categories.php') ?>">See all categories</a>
-    </div>
-    <div class="cat-grid cat-grid--banner">
-      <?php foreach ($categories as $cat):
-        $meta = $categoryBanner[$cat['slug']] ?? ['img' => $cat['image'], 'c1' => '#ff8a1e', 'c2' => '#c95f00', 'desc' => ''];
-        $imgSrc = isset($categoryBanner[$cat['slug']]) ? asset('img/categories/' . $meta['img']) : asset('img/products/' . $meta['img']);
-      ?>
-        <a class="cat-banner reveal" href="<?= category_url($cat['slug']) ?>" style="--c1: <?= h($meta['c1']) ?>; --c2: <?= h($meta['c2']) ?>;">
-          <span class="cat-banner__glow"></span>
-          <div class="cat-banner__text">
-            <span class="cat-banner__count"><?= (int)$cat['count'] ?> products</span>
-            <h3><?= h($meta['label'] ?? $cat['name']) ?></h3>
-            <?php if (!empty($meta['desc'])): ?><span class="cat-banner__desc"><?= h($meta['desc']) ?></span><?php endif; ?>
-            <span class="cat-banner__link">Shop now <?= icon_3d('arrow-right', 15) ?></span>
-          </div>
-          <div class="cat-banner__media">
-            <img class="cat-banner__img" src="<?= $imgSrc ?>" alt="<?= h($meta['label'] ?? $cat['name']) ?>" loading="lazy" decoding="async">
-          </div>
-        </a>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-
-<!-- Flash Sale -->
-<section class="section section--tight">
-  <div class="container">
-    <div class="flash">
-      <div class="flash__head reveal">
-        <div class="flash__title">
-          <div class="bolt"><?= icon_3d('bolt', 28) ?></div>
-          <div><h3 style="margin-bottom:2px;" data-i18n="flash_title">Flash Sale</h3><span class="muted" data-i18n="flash_sub">Limited-time offers</span></div>
-        </div>
-        <div class="countdown" data-countdown>
-          <div><b data-h>00</b><span data-i18n="time_hours">Hours</span></div>
-          <div><b data-m>00</b><span data-i18n="time_min">Min</span></div>
-          <div><b data-s>00</b><span data-i18n="time_sec">Sec</span></div>
-        </div>
-        <a class="btn btn--primary btn--sm" data-i18n="deals_seeall" href="<?= page_url('deals.php') ?>">See all deals</a>
-      </div>
-      <div class="prod-grid">
-        <?php foreach ($flash as $p): include __DIR__ . '/includes/partials/product-card.php'; endforeach; ?>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Most Popular -->
-<section class="section">
-  <div class="container">
-    <div class="section__head reveal">
-      <div><span class="eyebrow" data-i18n="featured_eyebrow">Selection</span><h2 data-i18n="featured_title">Most popular</h2></div>
-      <a class="btn btn--ghost btn--sm" data-i18n="see_all" href="<?= page_url('categorie.php') ?>">See all</a>
-    </div>
-    <div class="prod-grid">
-      <?php foreach ($featured as $p): include __DIR__ . '/includes/partials/product-card.php'; endforeach; ?>
     </div>
   </div>
 </section>

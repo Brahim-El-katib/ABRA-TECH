@@ -1,20 +1,9 @@
 </main>
 
 <footer class="site-footer">
-  <div class="footer-strip">
-    <div class="container footer-strip__inner">
-      <span class="footer-strip__msg"><?= icon_3d('truck', 18) ?> <span data-i18n="footer_strip_msg">Fast delivery all over Morocco &middot; Cash on delivery available</span></span>
-      <span class="footer-strip__contact">
-        <a href="tel:+<?= h(WHATSAPP_NUMBER) ?>"><?= icon_3d('phone', 16) ?> <?= h(CONTACT_PHONE_DISPLAY) ?></a>
-        <span class="dot">&bull;</span>
-        <span><?= icon_3d('pin', 16) ?> <?= h(CONTACT_ADDRESS) ?></span>
-      </span>
-    </div>
-  </div>
-
   <div class="container footer__grid">
     <div class="footer__col footer__brand">
-      <a class="brand" href="<?= home_url() ?>" style="margin-bottom:14px;">
+      <a class="brand" href="<?= home_url() ?>" style="margin-bottom:14px;" aria-label="ABRATECH Home">
         <span class="brand__chip">
           <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
             <defs>
@@ -34,22 +23,32 @@
         </span>
         <span class="brand__word">ABRA<em>TECH</em></span>
       </a>
-      <p data-i18n="footer_about">ABRA TECH sells laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories — brand new, with warranty, delivered all over Morocco.</p>
-      <div class="socials">
-        <a href="https://wa.me/<?= h(WHATSAPP_NUMBER) ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><?= icon_3d('whatsapp', 20) ?></a>
-        <a href="mailto:<?= h(CONTACT_EMAIL) ?>" aria-label="Email"><?= icon_3d('mail', 19) ?></a>
-        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a>
-        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 9h3V5h-3c-2.2 0-4 1.8-4 4v2H7v4h3v6h4v-6h3l1-4h-4V9c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+      <p data-i18n="footer_about_clean">Curated laptops, consoles, OLED displays, and pro accessories — crafted for performance and clean design.</p>
+      <div class="socials" aria-label="Social links">
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 9H17V5.5h-2.8C11.4 5.5 10 7.1 10 9.6V12H7.5v3.5H10V21h3.6v-5.5h2.9l.5-3.5h-3.4V9.8c0-.5.3-.8.9-.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="mailto:<?= h(CONTACT_EMAIL) ?>" aria-label="Email" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M8 10.5V16.5M8 7.6v.01M12 16.5v-3.4a2.2 2.2 0 0 1 4.4 0v3.4M12 10.5v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
       </div>
     </div>
 
     <div class="footer__col">
-      <h4 data-i18n="footer_links">Quick links</h4>
+      <h4 data-i18n="footer_links">Explore</h4>
       <ul>
         <li><a data-i18n="nav_home" href="<?= home_url() ?>">Home</a></li>
-        <li><a href="<?= page_url('categorie.php') ?>">All products</a></li>
-        <li><a data-i18n="nav_deals" href="<?= page_url('deals.php') ?>">Current deals</a></li>
-        <li><a href="<?= page_url('reviews.php') ?>">Customer reviews</a></li>
+        <li><a data-i18n="nav_products" href="<?= page_url('categorie.php') ?>">Products</a></li>
+        <li><a data-i18n="nav_categories" href="<?= page_url('categories.php') ?>">Categories</a></li>
+        <li><a data-i18n="nav_deals" href="<?= page_url('deals.php') ?>">Deals</a></li>
+        <li><a data-i18n="nav_about" href="<?= page_url('about.php') ?>">About</a></li>
+        <li><a data-i18n="nav_reviews" href="<?= page_url('reviews.php') ?>">Reviews</a></li>
         <li><a data-i18n="nav_contact" href="<?= page_url('contact.php') ?>">Contact</a></li>
       </ul>
     </div>
@@ -67,33 +66,14 @@
         <li><a href="<?= category_url('gaming-chairs') ?>">Gaming Chairs</a></li>
       </ul>
     </div>
-
-    <div class="footer__col">
-      <h4 data-i18n="footer_newsletter">Newsletter</h4>
-      <p data-i18n="newsletter_lead">Subscribe to get new arrivals and exclusive promos.</p>
-      <form class="newsletter-form" action="<?= page_url('newsletter.php') ?>" method="post">
-        <input type="email" name="email" data-i18n-placeholder="newsletter_placeholder" placeholder="Your email" required>
-        <button type="submit" class="btn btn--primary btn--sm" data-i18n="newsletter_cta">Subscribe</button>
-      </form>
-      <div class="footer__contact">
-        <p><?= icon_3d('phone', 18) ?> <a href="tel:+<?= h(WHATSAPP_NUMBER) ?>"><?= h(CONTACT_PHONE_DISPLAY) ?></a></p>
-        <p><?= icon_3d('mail', 18) ?> <a href="mailto:<?= h(CONTACT_EMAIL) ?>"><?= h(CONTACT_EMAIL) ?></a></p>
-        <p><?= icon_3d('pin', 18) ?> <?= h(CONTACT_ADDRESS) ?></p>
-      </div>
-    </div>
   </div>
 
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <span>&copy; <?= date('Y') ?> ABRA TECH — <span data-i18n="footer_rights">All rights reserved.</span></span>
-      <span class="muted">Agadir &middot; Casablanca &middot; Rabat &middot; Marrakech &middot; Tanger</span>
+      <span>&copy; <?= date('Y') ?> <strong>ABRATECH</strong> &mdash; <span data-i18n="footer_rights">All rights reserved.</span></span>
     </div>
   </div>
 </footer>
-
-<a class="whatsapp-float" href="https://wa.me/<?= h(WHATSAPP_NUMBER) ?>" target="_blank" rel="noopener" aria-label="Chat with ABRA TECH on WhatsApp">
-  <?= icon_3d('whatsapp', 54) ?>
-</a>
 
 <script src="<?= asset('js/i18n.js') ?>" defer></script>
 <script src="<?= asset('js/main.js') ?>" defer></script>

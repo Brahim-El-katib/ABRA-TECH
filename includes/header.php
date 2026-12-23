@@ -57,8 +57,7 @@
         <li><a data-i18n="nav_products" href="<?= page_url('categorie.php') ?>" class="<?= ($activePage ?? '') === 'products' ? 'is-active' : '' ?>">Products</a></li>
         <li><a data-i18n="nav_categories" href="<?= page_url('categories.php') ?>" class="<?= ($activePage ?? '') === 'categories' ? 'is-active' : '' ?>">Categories</a></li>
         <li><a data-i18n="nav_deals" href="<?= page_url('deals.php') ?>" class="<?= ($activePage ?? '') === 'deals' ? 'is-active' : '' ?>">Deals</a></li>
-        <li><a data-i18n="nav_reviews" href="<?= page_url('reviews.php') ?>" class="<?= ($activePage ?? '') === 'reviews' ? 'is-active' : '' ?>">Reviews</a></li>
-        <li><a data-i18n="nav_contact" href="<?= page_url('contact.php') ?>" class="<?= ($activePage ?? '') === 'contact' ? 'is-active' : '' ?>">Contact</a></li>
+        <li><a data-i18n="nav_about" href="<?= page_url('about.php') ?>" class="<?= ($activePage ?? '') === 'about' ? 'is-active' : '' ?>">About</a></li>
         <li class="nav-links__search-mobile">
           <form action="<?= page_url('categorie.php') ?>" method="get">
             <input type="search" name="q" data-i18n-placeholder="search_placeholder" placeholder="Search laptops, PS5, monitors..." value="<?= h($_GET['q'] ?? '') ?>" aria-label="Search">
