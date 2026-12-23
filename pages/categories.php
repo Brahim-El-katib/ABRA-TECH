@@ -12,7 +12,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
   <div class="container">
     <div class="breadcrumb"><a href="<?= home_url() ?>" data-i18n="nav_home">Home</a> / <span data-i18n="nav_categories">Categories</span></div>
-    <h1 data-i18n="cat_page_title">Browse all categories</h1>
+    <h1><?= icon_3d('grid', 32) ?> <span data-i18n="cat_page_title">Browse all categories</span></h1>
     <p class="muted" data-i18n="cat_page_lead">From laptops to accessories, find what you need at ABRA TECH.</p>
   </div>
 </section>
@@ -28,10 +28,12 @@ require __DIR__ . '/../includes/header.php';
         <div class="cat-banner__text">
           <span class="cat-banner__count"><?= (int)$cat['count'] ?> products</span>
           <h3><?= h($meta['label']) ?></h3>
-          <span class="cat-banner__desc"><?= h($meta['desc']) ?></span>
-          <span class="cat-banner__link">Shop now <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <?php if (!empty($meta['desc'])): ?><span class="cat-banner__desc"><?= h($meta['desc']) ?></span><?php endif; ?>
+          <span class="cat-banner__link">Shop now <?= icon_3d('arrow-right', 15) ?></span>
         </div>
-        <img class="cat-banner__img" src="<?= $imgSrc ?>" alt="<?= h($meta['label']) ?>" loading="lazy">
+        <div class="cat-banner__media">
+          <img class="cat-banner__img" src="<?= $imgSrc ?>" alt="<?= h($meta['label']) ?>" loading="lazy" decoding="async">
+        </div>
       </a>
     <?php endforeach; ?>
   </div>

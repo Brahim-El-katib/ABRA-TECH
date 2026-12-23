@@ -17,9 +17,9 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
   <div class="container">
-    <div class="breadcrumb"><a href="<?= home_url() ?>">Home</a> / Customer Reviews</div>
-    <h1>What our customers are saying</h1>
-    <p class="muted">&#11088; 4.8/5 &middot; from over 1200 happy customers all over Morocco</p>
+    <div class="breadcrumb"><a href="<?= home_url() ?>" data-i18n="nav_home">Home</a> / <span data-i18n="nav_reviews">Reviews</span></div>
+    <h1><?= icon_3d('award', 32) ?> What our customers are saying</h1>
+    <p class="muted" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><?= stars_3d(5, 16) ?> <span>4.8/5 &middot; from over 1,200 happy customers all over Morocco</span></p>
   </div>
 </section>
 
@@ -27,11 +27,12 @@ require __DIR__ . '/../includes/header.php';
   <div class="container review-grid">
     <?php foreach ($reviews as $r): ?>
       <div class="review-card reveal">
-        <div class="review-card__stars"><?= str_repeat('&#9733;', $r['note']) . str_repeat('&#9734;', 5 - $r['note']) ?></div>
+        <span class="review-card__quote">&#8221;</span>
+        <div class="review-card__stars"><?= stars_3d((float)$r['note'], 16) ?></div>
         <p>&laquo; <?= h($r['texte']) ?> &raquo;</p>
         <div class="review-card__who">
           <div class="avatar"><?= h(mb_substr($r['nom'], 0, 1)) ?></div>
-          <div><b><?= h($r['nom']) ?></b><span><?= h($r['ville']) ?></span></div>
+          <div><b><?= h($r['nom']) ?></b><span><?= h($r['ville']) ?> &middot; <span data-i18n="verified_customer">Verified customer</span></span></div>
         </div>
       </div>
     <?php endforeach; ?>

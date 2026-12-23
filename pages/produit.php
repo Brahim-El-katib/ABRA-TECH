@@ -61,11 +61,11 @@ require __DIR__ . '/../includes/header.php';
       <div class="product-detail__info reveal is-visible">
         <div class="product-detail__meta">
           <span class="muted"><?= h($product['brand']) ?></span>
-          <span class="review-card__stars" style="margin:0;"><?= stars_html(4.6) ?></span>
+          <span class="review-card__stars" style="margin:0;"><?= stars_3d(4.6, 16) ?></span>
           <span class="muted" style="font-size:12.5px;">(<?= 24 + ((int)$product['id'] * 3) % 60 ?> reviews)</span>
-          <?php if ($product['stock'] > 3): ?><span class="stock-badge stock-badge--ok">In stock</span>
+          <?php if ($product['stock'] > 3): ?><span class="stock-badge stock-badge--ok" data-i18n="in_stock">In stock</span>
           <?php elseif ($product['stock'] > 0): ?><span class="stock-badge stock-badge--low">Only <?= (int)$product['stock'] ?> left</span>
-          <?php else: ?><span class="stock-badge stock-badge--out">Out of stock</span><?php endif; ?>
+          <?php else: ?><span class="stock-badge stock-badge--out" data-i18n="out_of_stock">Out of stock</span><?php endif; ?>
         </div>
         <h1 class="product-detail__title"><?= h($product['name']) ?></h1>
         <p class="muted"><?= h($product['model'] ?? '') ?><?php if (!empty($product['target'])): ?> &middot; Ideal for: <?= h($product['target']) ?><?php endif; ?></p>
@@ -86,11 +86,11 @@ require __DIR__ . '/../includes/header.php';
             <input type="number" name="qty" value="1" min="1" max="<?= max(1, (int)$product['stock']) ?>" inputmode="numeric">
             <button type="button" data-dir="up" aria-label="Increase">+</button>
           </div>
-          <button type="submit" class="btn btn--primary" <?= $product['stock'] <= 0 ? 'disabled' : '' ?>>Add to cart</button>
+          <button type="submit" class="btn btn--primary" <?= $product['stock'] <= 0 ? 'disabled' : '' ?>><?= icon_3d('cart', 18) ?> <span data-i18n="add_to_cart">Add to cart</span></button>
         </form>
-        <a class="btn btn--whatsapp btn--block" style="margin-top:12px;" target="_blank" rel="noopener" href="<?= $waLink ?>">Order directly via WhatsApp</a>
+        <a class="btn btn--whatsapp btn--block" style="margin-top:12px;" target="_blank" rel="noopener" href="<?= $waLink ?>"><?= icon_3d('whatsapp', 20) ?> <span data-i18n="order_whatsapp">Order directly via WhatsApp</span></a>
 
-        <div class="hero__stats" style="margin-top:var(--space-6);">
+        <div class="hero-info__stats" style="margin-top:var(--space-6);">
           <div class="hero__stat"><b>1 year</b><span>Warranty</span></div>
           <div class="hero__stat"><b>24/48h</b><span>Delivery</span></div>
           <div class="hero__stat"><b>100%</b><span>Authentic product</span></div>
@@ -114,9 +114,9 @@ require __DIR__ . '/../includes/header.php';
         <div data-tab-panel="avis" style="display:none;">
           <div class="review-card" style="margin-bottom:12px;">
             <span class="review-card__quote">&#8221;</span>
-            <div class="review-card__stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <div class="review-card__stars"><?= stars_3d(5, 16) ?></div>
             <p>&laquo; Excellent product, arrived on time and exactly as described. &raquo;</p>
-            <div class="review-card__who"><div class="avatar">M</div><div><b>Mehdi O.</b><span>Marrakech &middot; Verified customer</span></div></div>
+            <div class="review-card__who"><div class="avatar">M</div><div><b>Mehdi O.</b><span>Marrakech &middot; <span data-i18n="verified_customer">Verified customer</span></span></div></div>
           </div>
           <a class="btn btn--ghost btn--sm" href="<?= page_url('reviews.php') ?>">See all reviews</a>
         </div>

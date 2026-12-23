@@ -42,6 +42,7 @@ require __DIR__ . '/../includes/header.php';
   <div class="container">
     <?php if (!$items): ?>
       <div class="empty-state">
+        <?= icon_3d('cart', 58) ?>
         <h3>Your cart is empty</h3>
         <p class="muted">You haven't added any products to your cart yet. Browse our categories and pick what you like.</p>
         <a class="btn btn--primary" href="<?= page_url('categorie.php') ?>">Browse products</a>
@@ -56,7 +57,7 @@ require __DIR__ . '/../includes/header.php';
                 <div>
                   <div class="cart-row__title"><?= h($p['name']) ?></div>
                   <div class="muted" style="font-size:12.5px;"><?= h($p['brand']) ?> &middot; <?= h($p['category']) ?></div>
-                  <?php if ($p['stock'] <= 0): ?><span class="stock-badge stock-badge--out">Rupture de stock</span><?php elseif ($p['stock'] <= 3): ?><span class="stock-badge stock-badge--low">Ghi baqi <?= (int)$p['stock'] ?> f stock</span><?php endif; ?>
+                  <?php if ($p['stock'] <= 0): ?><span class="stock-badge stock-badge--out" data-i18n="out_of_stock">Out of stock</span><?php elseif ($p['stock'] <= 3): ?><span class="stock-badge stock-badge--low">Only <?= (int)$p['stock'] ?> left</span><?php endif; ?>
                 </div>
               </a>
               <form method="post" action="<?= page_url('panier.php') ?>" class="cart-line__qty">
@@ -67,7 +68,7 @@ require __DIR__ . '/../includes/header.php';
                   <input type="number" name="qty" value="<?= (int)$item['qty'] ?>" min="1" max="<?= max(1, (int)$p['stock']) ?>" inputmode="numeric">
                   <button type="button" data-dir="up" aria-label="Increase">+</button>
                 </div>
-                <button type="submit" class="btn btn--ghost btn--sm">Update</button>
+                <button type="submit" class="btn btn--ghost btn--sm" data-i18n="cart_update">Update</button>
               </form>
               <div class="cart-line__price">
                 <span class="price-now"><?= money($item['subtotal']) ?></span>
@@ -76,13 +77,13 @@ require __DIR__ . '/../includes/header.php';
               <form method="post" action="<?= page_url('panier.php') ?>">
                 <input type="hidden" name="action" value="remove">
                 <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
-                <button type="submit" class="cart-line__remove" aria-label="Supprimer">&times;</button>
+                <button type="submit" class="cart-line__remove" aria-label="Remove" data-i18n-title="cart_remove">&times;</button>
               </form>
             </div>
           <?php endforeach; ?>
           <form method="post" action="<?= page_url('panier.php') ?>" style="margin-top:14px;">
             <input type="hidden" name="action" value="clear">
-            <button type="submit" class="btn btn--ghost btn--sm">Clear cart</button>
+            <button type="submit" class="btn btn--ghost btn--sm" data-i18n="cart_clear">Clear cart</button>
           </form>
         </div>
 
@@ -92,7 +93,7 @@ require __DIR__ . '/../includes/header.php';
           <div class="summary-row"><span>Delivery</span><span class="muted">Calculated at checkout</span></div>
           <div class="summary-row total"><span>Total</span><span><?= money($total) ?></span></div>
           <a class="btn btn--primary btn--block" href="<?= page_url('checkout.php') ?>" style="margin-top:16px;">Proceed to checkout</a>
-          <a class="btn btn--whatsapp btn--block" style="margin-top:10px;" target="_blank" rel="noopener" href="<?= whatsapp_link('Hi, I would like to finalize my order from ABRA TECH: ' . implode(', ', array_map(fn($it) => $it['product']['name'] . ' x' . $it['qty'], $items)) . '. Total: ' . money($total)) ?>">Order via WhatsApp</a>
+          <a class="btn btn--whatsapp btn--block" style="margin-top:10px;" target="_blank" rel="noopener" href="<?= whatsapp_link('Hi, I would like to finalize my order from ABRA TECH: ' . implode(', ', array_map(fn($it) => $it['product']['name'] . ' x' . $it['qty'], $items)) . '. Total: ' . money($total)) ?>"><?= icon_3d('whatsapp', 20) ?> Order via WhatsApp</a>
           <a class="btn btn--ghost btn--block" style="margin-top:10px;" href="<?= page_url('categorie.php') ?>">Continue shopping</a>
         </aside>
       </div>

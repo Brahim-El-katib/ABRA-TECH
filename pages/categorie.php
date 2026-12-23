@@ -107,8 +107,10 @@ require __DIR__ . '/../includes/header.php';
 
       <?php if (!$products): ?>
         <div class="empty-state">
+          <?= icon_3d('search', 48) ?>
           <h3>No products found</h3>
           <p class="muted">Try changing the filters or search for something else.</p>
+          <a href="<?= page_url('categorie.php') ?>" class="btn btn--primary btn--sm" style="margin-top:12px;">View all products</a>
         </div>
       <?php else: ?>
         <div class="prod-grid prod-grid--3">

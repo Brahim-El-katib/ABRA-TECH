@@ -1,9 +1,6 @@
 /*!
  * ABRA TECH — lightweight i18n layer.
  * Default language: English. Switchable to French.
- * Pattern: data-i18n="key" on any element swaps textContent; data-i18n-placeholder="key"
- * swaps the placeholder attribute. Translations are looked up from I18N_DICT below.
- * Persisted via localStorage ("abratech-lang") so it survives page navigation.
  */
 (function () {
   'use strict';
@@ -12,13 +9,19 @@
     en: {
       nav_home: 'Home', nav_products: 'Products', nav_categories: 'Categories',
       nav_deals: 'Deals', nav_reviews: 'Reviews', nav_contact: 'Contact', nav_newsletter: 'Newsletter',
-      search_placeholder: 'Search for a product...', cart_label: 'Cart',
+      search_placeholder: 'Search laptops, PS5, monitors, watches...', cart_label: 'Cart',
+      search_quick: 'Popular:', search_btn: 'Search',
       theme_toggle: 'Light / dark mode',
-      hero_eyebrow: 'Premium tech, Morocco price',
-      hero_title_1: 'The tech you want,', hero_title_2: 'delivered to your door.',
+      intro_subtitle: 'The Future of Technology', intro_skip: 'Skip',
+      hero_eyebrow: 'ABRA TECH · Flagship Showcase',
+      hero_title_1: 'Next-Gen Tech,', hero_title_2: 'Built for Morocco.',
       hero_lead: 'Laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories — genuine products, 1-year warranty, fast delivery all over Morocco.',
-      hero_cta_shop: 'Shop now', hero_cta_deals: 'See deals',
+      hero_cta_shop: 'Add to cart', hero_cta_view: 'View details', hero_cta_deals: 'Flash Sale',
       hero_stat_products: 'Products', hero_stat_rating: 'Average rating', hero_stat_delivery: 'Delivery',
+      hero_spec_warranty: '1 Year Warranty', hero_spec_warranty_sub: 'Official ABRA TECH',
+      hero_spec_delivery: '24/48h Delivery', hero_spec_delivery_sub: 'All over Morocco',
+      hero_spec_rating: '4.8 / 5 Rating', hero_spec_rating_sub: '1,200+ happy clients',
+      hero_spec_flash: 'Flash Offers', hero_spec_flash_sub: 'Up to 25% off',
       cat_eyebrow: 'Categories', cat_title: 'Browse by Category', cat_seeall: 'See all categories',
       cat_page_title: 'Browse all categories', cat_page_lead: 'From laptops to accessories, find what you need at ABRA TECH.',
       featured_eyebrow: 'Selection', featured_title: 'Most popular', see_all: 'See all',
@@ -37,20 +40,30 @@
       footer_links: 'Quick links', footer_categories: 'Categories', footer_newsletter: 'Newsletter',
       footer_rights: 'All rights reserved.',
       footer_strip_msg: 'Fast delivery all over Morocco · Cash on delivery available',
-      add_to_cart: 'Add to cart', view_product: 'View', order_whatsapp: 'Order directly via WhatsApp',
+      add_to_cart: 'Add to cart', add_short: 'Add', view_product: 'View', order_whatsapp: 'Order directly via WhatsApp',
+      in_stock: 'In stock', out_of_stock: 'Out of stock',
+      contact_address: 'Address', contact_name: 'Full name *', contact_send: 'Send message', contact_hours: 'Hours',
+      contact_hours_val: 'Monday – Saturday: 9am – 7pm',
+      cart_update: 'Update', cart_clear: 'Clear cart', cart_remove: 'Remove item',
     },
     fr: {
       nav_home: 'Accueil', nav_products: 'Produits', nav_categories: 'Catégories',
       nav_deals: 'Promos', nav_reviews: 'Avis', nav_contact: 'Contact', nav_newsletter: 'Newsletter',
-      search_placeholder: 'Chercher un produit...', cart_label: 'Panier',
+      search_placeholder: 'Chercher un laptop, PS5, écran, montre...', cart_label: 'Panier',
+      search_quick: 'Populaires :', search_btn: 'Chercher',
       theme_toggle: 'Mode clair / sombre',
-      hero_eyebrow: 'Tech premium, prix Maroc',
-      hero_title_1: 'La tech que tu veux,', hero_title_2: 'livrée chez toi.',
-      hero_lead: 'Laptops, écrans, Smart TV, PC de bureau, montres connectées, consoles et accessoires — produits authentiques, garantie 1 an, livraison rapide dans tout le Maroc.',
-      hero_cta_shop: 'Acheter maintenant', hero_cta_deals: 'Voir les promos',
+      intro_subtitle: 'Le Futur de la Technologie', intro_skip: 'Passer',
+      hero_eyebrow: 'ABRA TECH · Sélection Phare',
+      hero_title_1: 'La tech nouvelle génération,', hero_title_2: 'livrée chez vous.',
+      hero_lead: 'Laptops, écrans, Smart TV, PC de bureau, montres connectées, consoles et accessoires — produits authentiques, garantie 1 an, livraison rapide partout au Maroc.',
+      hero_cta_shop: 'Ajouter au panier', hero_cta_view: 'Voir le produit', hero_cta_deals: 'Flash Sale',
       hero_stat_products: 'Produits', hero_stat_rating: 'Note moyenne', hero_stat_delivery: 'Livraison',
+      hero_spec_warranty: 'Garantie 1 An', hero_spec_warranty_sub: 'Officielle ABRA TECH',
+      hero_spec_delivery: 'Livraison 24/48h', hero_spec_delivery_sub: 'Partout au Maroc',
+      hero_spec_rating: 'Note 4.8 / 5', hero_spec_rating_sub: '1 200+ clients ravis',
+      hero_spec_flash: 'Offres Flash', hero_spec_flash_sub: "Jusqu'à -25%",
       cat_eyebrow: 'Catégories', cat_title: 'Parcourir par catégorie', cat_seeall: 'Voir toutes les catégories',
-      cat_page_title: 'Toutes les catégories', cat_page_lead: 'Des laptops aux accessoires, trouvez ce qu\'il vous faut chez ABRA TECH.',
+      cat_page_title: 'Toutes les catégories', cat_page_lead: "Des laptops aux accessoires, trouvez ce qu'il vous faut chez ABRA TECH.",
       featured_eyebrow: 'Sélection', featured_title: 'Les plus populaires', see_all: 'Voir tout',
       flash_eyebrow: 'Flash Sale', flash_title: 'Flash Sale', flash_sub: 'Offres limitées dans le temps', deals_seeall: 'Voir toutes les promos',
       time_hours: 'Heures', time_min: 'Min', time_sec: 'Sec',
@@ -67,7 +80,11 @@
       footer_links: 'Liens rapides', footer_categories: 'Catégories', footer_newsletter: 'Newsletter',
       footer_rights: 'Tous droits réservés.',
       footer_strip_msg: 'Livraison rapide dans tout le Maroc · Paiement à la livraison disponible',
-      add_to_cart: 'Ajouter au panier', view_product: 'Voir', order_whatsapp: 'Commander directement via WhatsApp',
+      add_to_cart: 'Ajouter au panier', add_short: 'Ajouter', view_product: 'Voir', order_whatsapp: 'Commander directement via WhatsApp',
+      in_stock: 'En stock', out_of_stock: 'Rupture de stock',
+      contact_address: 'Adresse', contact_name: 'Nom complet *', contact_send: 'Envoyer le message', contact_hours: 'Horaires',
+      contact_hours_val: 'Lundi – Samedi : 9h – 19h',
+      cart_update: 'Mettre à jour', cart_clear: 'Vider le panier', cart_remove: 'Supprimer',
     },
   };
 
@@ -98,7 +115,9 @@
       if (dict[key]) el.setAttribute('title', dict[key]);
     });
     document.querySelectorAll('[data-lang-switch]').forEach(function (btn) {
-      btn.classList.toggle('is-active', btn.getAttribute('data-lang-switch') === lang);
+      var active = btn.getAttribute('data-lang-switch') === lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     localStorage.setItem('abratech-lang', lang);

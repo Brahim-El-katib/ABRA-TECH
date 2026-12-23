@@ -92,8 +92,11 @@ function category_label(string $slug): string
     return $data[$slug]['label'] ?? ucfirst(str_replace('-', ' ', $slug));
 }
 
-function stars_html(float $rating): string
+function stars_html(float $rating, int $size = 16): string
 {
+    if (function_exists('stars_3d')) {
+        return stars_3d($rating, $size);
+    }
     $full = (int)floor($rating);
     $half = ($rating - $full) >= 0.5;
     $html = str_repeat('★', $full);

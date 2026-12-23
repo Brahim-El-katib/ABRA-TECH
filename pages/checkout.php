@@ -90,8 +90,8 @@ require __DIR__ . '/../includes/header.php';
 
     <?php if ($orderConfirmed): ?>
       <div class="order-success reveal is-visible">
-        <div class="check">&#10003;</div>
-        <h2>Order placed successfully &#127881;</h2>
+        <div class="check"><?= icon_3d('check', 76) ?></div>
+        <h2 style="display:inline-flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;"><?= icon_3d('trophy', 30) ?> <span>Order placed successfully</span></h2>
         <p class="muted">Thank you <?= h($orderConfirmed['nom']) ?>! Our team will contact you on WhatsApp/phone to confirm the delivery details.</p>
         <div class="order-recap">
           <div class="summary-row"><span>Order No.</span><span><b><?= h($orderConfirmed['id']) ?></b></span></div>
@@ -101,7 +101,7 @@ require __DIR__ . '/../includes/header.php';
           <div class="summary-row total"><span>Total</span><span><?= money($orderConfirmed['total']) ?></span></div>
         </div>
         <div class="notfound__actions">
-          <a class="btn btn--whatsapp" href="<?= $waLink ?>" target="_blank" rel="noopener">Confirm via WhatsApp</a>
+          <a class="btn btn--whatsapp" href="<?= $waLink ?>" target="_blank" rel="noopener"><?= icon_3d('whatsapp', 20) ?> Confirm via WhatsApp</a>
           <a class="btn btn--ghost" href="<?= home_url() ?>">Back to Home</a>
         </div>
       </div>
