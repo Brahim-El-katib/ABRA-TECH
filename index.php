@@ -208,24 +208,44 @@ require __DIR__ . '/includes/header.php';
 </script>
 <?php endif; ?>
 
-<!-- Trust Bar with Custom 3D Tactile Icons -->
-<section class="trustbar">
-  <div class="container trustbar__grid">
-    <div class="trust-item reveal">
-      <div class="ic"><?= icon_3d('truck', 30) ?></div>
-      <div><b data-i18n="trust_delivery_title">Fast delivery</b><span data-i18n="trust_delivery_sub">All over Morocco</span></div>
-    </div>
-    <div class="trust-item reveal">
-      <div class="ic"><?= icon_3d('shield', 30) ?></div>
-      <div><b data-i18n="trust_warranty_title">Official warranty</b><span data-i18n="trust_warranty_sub">On every product</span></div>
-    </div>
-    <div class="trust-item reveal">
-      <div class="ic"><?= icon_3d('card', 30) ?></div>
-      <div><b data-i18n="trust_pay_title">Flexible payment</b><span data-i18n="trust_pay_sub">Cash on delivery, transfer, WhatsApp</span></div>
-    </div>
-    <div class="trust-item reveal">
-      <div class="ic"><?= icon_3d('whatsapp', 30) ?></div>
-      <div><b data-i18n="trust_support_title">WhatsApp support</b><span data-i18n="trust_support_sub">Fast replies, every day</span></div>
+<!-- Editorial About Section (distinct signature card matching Review card spirit) -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-card reveal">
+      <div class="about-card__watermark" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <rect x="28" y="28" width="64" height="64" rx="14" stroke="currentColor" stroke-width="7"/>
+          <rect x="46" y="46" width="28" height="28" rx="6" fill="currentColor"/>
+          <path d="M44 10v18M60 10v18M76 10v18M44 92v18M60 92v18M76 92v18M10 44h18M10 60h18M10 76h18M92 44h18M92 60h18M92 76h18" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="about-card__body">
+        <span class="eyebrow" data-i18n="about_eyebrow">About ABRA TECH</span>
+        <h2 data-i18n="about_title">Curated Technology. Zero Compromise.</h2>
+        <p class="about-card__lead" data-i18n="about_lead">We handpick authentic laptops, gaming setups, OLED displays, smart watches, and pro peripherals — delivering clean design, honest pricing, and direct human guidance from Agadir to every city in Morocco.</p>
+        <div class="about-card__meta">
+          <span class="about-card__chip-dot"></span>
+          <b data-i18n="about_signature">ABRA TECH Studio</b>
+          <span class="about-card__sep">&middot;</span>
+          <span data-i18n="about_location">Agadir, Morocco</span>
+        </div>
+      </div>
+
+      <div class="about-card__stats">
+        <div class="about-stat">
+          <b>80+</b>
+          <span data-i18n="about_stat_products">Curated Products</span>
+        </div>
+        <div class="about-stat">
+          <b>1,200+</b>
+          <span data-i18n="about_stat_clients">Satisfied Clients</span>
+        </div>
+        <div class="about-stat">
+          <b>4.8/5</b>
+          <span data-i18n="about_stat_rating">Customer Rating</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>

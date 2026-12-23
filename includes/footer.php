@@ -16,10 +16,20 @@
     <div class="footer__col footer__brand">
       <a class="brand" href="<?= home_url() ?>" style="margin-bottom:14px;">
         <span class="brand__chip">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="#140d04" stroke-width="2.1"/>
-            <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#140d04"/>
-            <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" stroke="#140d04" stroke-width="1.9" stroke-linecap="round"/>
+          <svg viewBox="0 0 64 64" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="ftrChipGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#FFC15E"/>
+                <stop offset="0.52" stop-color="#FF8A1E"/>
+                <stop offset="1" stop-color="#EA6100"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="32" fill="url(#ftrChipGrad)"/>
+            <g fill="none" stroke="#110B04" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="20" width="24" height="24" rx="5.5"/>
+              <path d="M27 12v8M37 12v8M27 44v8M37 44v8M12 27h8M12 37h8M44 27h8M44 37h8"/>
+            </g>
+            <rect x="27" y="27" width="10" height="10" rx="2.2" fill="#110B04"/>
           </svg>
         </span>
         <span class="brand__word">ABRA<em>TECH</em></span>

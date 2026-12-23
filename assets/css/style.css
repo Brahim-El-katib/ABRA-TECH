@@ -475,16 +475,20 @@ button { font-family: inherit; cursor: pointer; }
 /* Adaptive Brand Mark (zero boxy background in Light or Dark mode) */
 .brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .brand__chip {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffc25c 0%, #ff8a1e 55%, #e65d00 100%);
+  background: transparent;
+  padding: 0;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 14px rgba(255, 138, 30, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(255, 138, 30, 0.42);
   transition: transform 0.25s var(--ease-spring);
 }
+.brand__chip svg { display: block; width: 100%; height: 100%; }
 .brand:hover .brand__chip { transform: rotate(-8deg) scale(1.06); }
 .brand__word {
   font-family: var(--font-display);
@@ -998,6 +1002,133 @@ button { font-family: inherit; cursor: pointer; }
   .hero-pure__arrow { width: 28px; height: 28px; }
   .hero-pure__dot { width: 14px; }
   .hero-pure__dot.is-active { width: 32px; }
+}
+
+/* ---------- Editorial About Card ---------- */
+.about-section { padding: 56px 0 36px; }
+.about-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(220px, 0.72fr);
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  background:
+    radial-gradient(ellipse 56% 80% at 96% 12%, rgba(255, 138, 30, 0.12), transparent 62%),
+    var(--surface);
+  background-image: var(--card-sheen);
+  border: 1px solid var(--border-strong);
+  border-radius: 26px;
+  padding: clamp(32px, 5vw, 52px) clamp(26px, 4.5vw, 52px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+[data-theme="light"] .about-card {
+  background:
+    radial-gradient(ellipse 56% 80% at 96% 10%, rgba(223, 109, 0, 0.08), transparent 62%),
+    #ffffff;
+}
+.about-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow);
+}
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 36px;
+  width: 96px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--orange), var(--orange-2));
+}
+.about-card__watermark {
+  position: absolute;
+  right: -28px;
+  bottom: -36px;
+  width: clamp(190px, 24vw, 290px);
+  height: clamp(190px, 24vw, 290px);
+  color: var(--orange);
+  opacity: 0.065;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 0.6s var(--ease), opacity 0.4s ease;
+}
+[data-theme="light"] .about-card__watermark { opacity: 0.055; }
+.about-card:hover .about-card__watermark {
+  transform: rotate(-6deg) scale(1.04);
+  opacity: 0.095;
+}
+.about-card__body { position: relative; z-index: 1; }
+.about-card__body h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px;
+}
+.about-card__lead {
+  font-size: clamp(15px, 1.35vw, 16.5px);
+  line-height: 1.68;
+  max-width: 600px;
+  margin-bottom: 24px;
+  color: var(--text-dim);
+}
+.about-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+.about-card__meta b { color: var(--text); font-weight: 700; }
+.about-card__chip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 12px var(--orange);
+}
+.about-card__sep { opacity: 0.4; }
+.about-card__stats {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: clamp(22px, 3vw, 38px);
+  border-left: 1px solid var(--border-strong);
+}
+.about-stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.about-stat span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+  margin-top: 3px;
+}
+@media (max-width: 860px) {
+  .about-card { grid-template-columns: 1fr; gap: 26px; }
+  .about-card__stats {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px 36px;
+    padding-left: 0;
+    padding-top: 22px;
+    border-left: none;
+    border-top: 1px solid var(--border-strong);
+  }
 }
 
 /* ---------- Trustbar ---------- */
