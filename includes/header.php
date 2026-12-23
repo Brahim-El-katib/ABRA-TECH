@@ -27,17 +27,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="top-strip">
-  <div class="container footer-strip__inner">
-    <span class="footer-strip__msg"><?= icon_3d('truck', 18) ?> <span data-i18n="footer_strip_msg">Fast delivery all over Morocco &middot; Cash on delivery available</span></span>
-    <span class="footer-strip__contact">
-      <a href="tel:+<?= h(WHATSAPP_NUMBER) ?>"><?= icon_3d('phone', 16) ?> <?= h(CONTACT_PHONE_DISPLAY) ?></a>
-      <span class="dot">&bull;</span>
-      <span><?= icon_3d('pin', 16) ?> <?= h(CONTACT_ADDRESS) ?></span>
-    </span>
-  </div>
-</div>
-
 <header class="site-header">
   <div class="container navwrap">
     <nav class="navbar" id="navbar" aria-label="Main navigation">
