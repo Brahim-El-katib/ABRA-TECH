@@ -307,16 +307,23 @@
     });
   });
 
-  /* 9. Product Detail Tabs ----------------------------------------------- */
+  /* 9. Product Detail Tabs (with smooth fade-in) ------------------------- */
   var tabButtons = document.querySelectorAll('.tabs button');
   if (tabButtons.length) {
     tabButtons.forEach(function (btn) {
       btn.addEventListener('click', function () {
         tabButtons.forEach(function (b) { b.classList.remove('is-active'); });
-        document.querySelectorAll('[data-tab-panel]').forEach(function (p) { p.style.display = 'none'; });
+        document.querySelectorAll('[data-tab-panel]').forEach(function (p) {
+          p.style.display = 'none';
+          p.classList.remove('is-tab-active');
+        });
         btn.classList.add('is-active');
         var panel = document.querySelector('[data-tab-panel="' + btn.dataset.tab + '"]');
-        if (panel) panel.style.display = 'block';
+        if (panel) {
+          panel.style.display = 'block';
+          void panel.offsetWidth;
+          panel.classList.add('is-tab-active');
+        }
       });
     });
   }

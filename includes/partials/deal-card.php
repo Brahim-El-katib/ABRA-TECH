@@ -2,7 +2,7 @@
 /**
  * Compact modern Flash Sale card partial (.deal-card).
  * Expects $p (a product array) in scope.
- * Clean 16:10 uncropped media frame + single discount pill + aligned price & quick-add button.
+ * Clean 10:7 media frame + single discount pill + aligned price & quick-add button.
  */
 $discount = discount_percent($p);
 ?>
@@ -27,7 +27,7 @@ $discount = discount_percent($p);
         <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
         <input type="hidden" name="redirect" value="<?= h($_SERVER['REQUEST_URI'] ?? '') ?>">
         <button type="submit" class="deal-card__add" <?= $p['stock'] <= 0 ? 'disabled' : '' ?> aria-label="Add <?= h($p['name']) ?> to cart" title="Add to cart">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </button>

@@ -2650,3 +2650,329 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width: 370px) {
   .deal-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   V11 — Compact Proportional Cards (10:7 Unified Frame), Fast WebP Polish,
+         Site-Wide Micro-Animations & Full Dark/Light + Mobile Refinement
+   ========================================================================== */
+
+:root {
+  --card-media-bg: #0b0d13;
+}
+[data-theme="light"] {
+  --card-media-bg: #eef1f6;
+}
+
+/* ---------- Compact, Well-Proportioned Flash Sale (fits nicely on 1366x640) ---------- */
+.flash-v2 { padding: 44px 0 32px; }
+.flash-v2 .container { max-width: 1080px; }
+.flash-v2__head {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.flash-v2__heading { font-size: clamp(22px, 2.3vw, 26px); }
+.deals-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.flash-timer { padding: 6px 12px; gap: 5px; }
+.flash-timer__seg b { font-size: 13.5px; min-width: 19px; }
+.flash-timer__seg i { font-size: 9.5px; }
+.flash-v2__all { font-size: 13px; }
+
+.deal-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.deal-card {
+  padding: 8px;
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s var(--ease), border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+.deal-card::after,
+.product-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.08) 50%, transparent 66%);
+  transform: translateX(-115%);
+  transition: transform 0.68s var(--ease);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 3;
+}
+[data-theme="light"] .deal-card::after,
+[data-theme="light"] .product-card::after {
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.45) 50%, transparent 66%);
+}
+.deal-card:hover::after,
+.product-card:hover::after {
+  transform: translateX(115%);
+}
+.deal-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 138, 30, 0.16);
+}
+.deal-card__media {
+  aspect-ratio: 10 / 7;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--card-media-bg);
+  border: 1px solid var(--border);
+}
+.deal-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
+  transition: transform 0.42s var(--ease);
+}
+.deal-card:hover .deal-card__media img { transform: scale(1.045); }
+.deal-card__off {
+  top: 7px;
+  right: 7px;
+  padding: 2px 8px;
+  font-size: 10px;
+}
+.deal-card__body { padding: 10px 4px 2px; }
+.deal-card__brand { font-size: 9.5px; letter-spacing: 0.09em; margin-bottom: 2px; }
+.deal-card__title {
+  font-size: 13.5px;
+  line-height: 1.28;
+  margin: 0 0 9px;
+}
+.deal-card__foot {
+  gap: 8px;
+  padding-top: 8px;
+}
+.deal-card__price { gap: 6px; }
+.deal-card__price b { font-size: 15px; }
+.deal-card__price span { font-size: 11px; }
+.deal-card__add { width: 32px; height: 32px; }
+
+/* ---------- Unified Compact Product Cards (categorie.php & related) ---------- */
+.prod-grid { gap: 16px; }
+.prod-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.product-card {
+  padding: 10px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(255, 138, 30, 0.16);
+}
+.product-card__media {
+  aspect-ratio: 10 / 7;
+  padding: 0;
+  margin-bottom: 11px;
+  border-radius: 11px;
+  background: var(--card-media-bg);
+}
+.product-card__media img {
+  border-radius: 10px;
+  transition: transform 0.42s var(--ease);
+}
+.product-card:hover .product-card__media img { transform: scale(1.045); }
+.badge {
+  top: 7px;
+  left: 7px;
+  font-size: 9.5px;
+  padding: 3px 8px;
+}
+.discount-tag {
+  top: 7px;
+  right: 7px;
+  font-size: 10px;
+  padding: 2px 8px;
+}
+.product-card__brand { font-size: 10px; }
+.product-card__title {
+  font-size: 13.5px;
+  min-height: 35px;
+  margin: 3px 0 6px;
+}
+.product-card__price { margin-bottom: 11px; gap: 6px; }
+.price-now { font-size: 16px; }
+.price-old { font-size: 11.5px; }
+.product-card__actions { gap: 7px; }
+.product-card__actions .btn {
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+
+/* ---------- Product Detail Polish & Tab Fade Animations ---------- */
+.product-detail { gap: 36px; margin-top: 22px; }
+.product-detail__media {
+  aspect-ratio: 10 / 7;
+  padding: 0;
+  border-radius: 20px;
+  background: var(--card-media-bg);
+}
+.product-detail__media img {
+  border-radius: 19px;
+  transition: transform 0.5s var(--ease);
+}
+.product-detail__media:hover img { transform: scale(1.035); }
+.product-detail__media .badge { top: 14px; left: 14px; font-size: 10.5px; padding: 4px 11px; }
+.product-detail__media .discount-tag { top: 14px; right: 14px; font-size: 11px; padding: 4px 11px; }
+.spec-table tr {
+  transition: background 0.18s ease;
+}
+.spec-table tr:hover {
+  background: var(--orange-soft);
+}
+@keyframes tabFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+[data-tab-panel].is-tab-active {
+  animation: tabFadeIn 0.28s var(--ease) both;
+}
+
+/* ---------- Light Mode Contrast & Surface Refinement ---------- */
+[data-theme="light"] .deal-card,
+[data-theme="light"] .product-card,
+[data-theme="light"] .filters,
+[data-theme="light"] .cart-line,
+[data-theme="light"] .cart-summary,
+[data-theme="light"] .review-card,
+[data-theme="light"] .contact-card,
+[data-theme="light"] .about-pillar {
+  border-color: rgba(15, 23, 42, 0.09);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+[data-theme="light"] .deal-card:hover,
+[data-theme="light"] .product-card:hover {
+  border-color: rgba(217, 105, 0, 0.42);
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(217, 105, 0, 0.14);
+}
+[data-theme="light"] .discount-tag {
+  background: #14171f;
+  color: #ffb85c;
+  border-color: rgba(255, 138, 30, 0.65);
+}
+[data-theme="light"] .deal-card__off {
+  color: #140d04;
+}
+[data-theme="light"] .cart-row__product img {
+  background: #eef1f6;
+}
+[data-theme="light"] .page-head {
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 100%);
+}
+[data-theme="light"] .shop-toolbar select {
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+/* ---------- Inner Page Subtle Hover & Motion ---------- */
+.filters { transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+.cart-line { transition: transform 0.22s var(--ease), border-color 0.22s ease, box-shadow 0.22s ease; }
+.cart-line:hover { transform: translateY(-2px); border-color: var(--border-glow); box-shadow: var(--shadow-sm); }
+.page-head { animation: pageHeadIn 0.45s var(--ease) both; }
+@keyframes pageHeadIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive Polish: Laptop / Tablet / Mobile ---------- */
+@media (max-width: 1120px) {
+  .flash-v2 .container { max-width: 100%; }
+  .prod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 960px) {
+  .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .prod-grid, .prod-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .product-detail { gap: 24px; }
+  .deals-page-head { align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .flash-v2 { padding: 34px 0 24px; }
+  .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .deal-card { padding: 6px; border-radius: 13px; }
+  .deal-card__media { border-radius: 9px; }
+  .deal-card__title { font-size: 12px; margin-bottom: 7px; }
+  .deal-card__price b { font-size: 13.5px; }
+  .deal-card__price span { font-size: 10px; }
+  .deal-card__add { width: 28px; height: 28px; }
+  .product-card { padding: 8px; border-radius: 13px; }
+  .product-card__media { border-radius: 9px; margin-bottom: 8px; }
+  .product-card__title { font-size: 12.5px; min-height: 32px; }
+  .price-now { font-size: 14.5px; }
+  .product-card__actions { grid-template-columns: 1fr; gap: 6px; }
+  .product-card__actions .btn { padding: 7px 10px; font-size: 12px; }
+  .cart-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 12px;
+    align-items: center;
+  }
+  .cart-row__product { grid-column: 1 / -1; }
+  .cart-line__qty { grid-column: 1 / 2; }
+  .cart-line__price { grid-column: 2 / 3; text-align: right; min-width: auto; }
+  .cart-line__remove { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; font-size: 16px; }
+  .cart-line { position: relative; padding-right: 46px; }
+  .product-detail__media { border-radius: 16px; }
+  .product-detail__title { font-size: 22px; }
+}
+@media (max-width: 370px) {
+  .deal-grid, .prod-grid, .prod-grid--3 { grid-template-columns: 1fr; }
+}
+/* ---------- Product Detail Trust Stats Strip (was unstyled after Hero refactor) ---------- */
+.hero-info__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.hero__stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 10px;
+  text-align: center;
+  transition: transform 0.22s var(--ease), border-color 0.22s ease;
+}
+.hero__stat:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glow);
+}
+.hero__stat b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1.2;
+}
+.hero__stat span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 3px;
+}
+
+/* ---------- Mobile Deal Price Stack Alignment ---------- */
+@media (max-width: 640px) {
+  .deal-card__price {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    line-height: 1.15;
+  }
+  .hero-info__stats { gap: 7px; }
+  .hero__stat { padding: 10px 6px; border-radius: 11px; }
+  .hero__stat b { font-size: 13.5px; }
+  .hero__stat span { font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deal-card::after, .product-card::after { display: none; }
+  .page-head, [data-tab-panel].is-tab-active { animation: none !important; }
+}

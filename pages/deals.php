@@ -11,14 +11,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
   <div class="container">
     <div class="breadcrumb"><a href="<?= home_url() ?>" data-i18n="nav_home">Home</a> / <span data-i18n="nav_deals">Deals</span></div>
-    <h1><span class="promo-live-pill" data-i18n="flash_live">LIVE OFFER</span> <span data-i18n="flash_title">Flash Sale</span></h1>
-    <p class="muted">Limited-time price drops on authentic hardware.</p>
-  </div>
-</section>
-
-<section class="section flash-v2">
-  <div class="container">
-    <div class="flash-v2__head reveal">
+    <div class="deals-page-head">
       <div class="flash-v2__title-group">
         <div class="promo-pulse promo-pulse--sm" aria-hidden="true">
           <span class="promo-pulse__ring"></span>
@@ -32,7 +25,7 @@ require __DIR__ . '/../includes/header.php';
         </div>
         <div>
           <span class="promo-live-pill" data-i18n="flash_live">LIVE OFFER</span>
-          <h2 class="flash-v2__heading" data-i18n="flash_title">Flash Sale</h2>
+          <h1 style="margin:4px 0 0;" data-i18n="flash_title">Flash Sale</h1>
         </div>
       </div>
 
@@ -44,7 +37,12 @@ require __DIR__ . '/../includes/header.php';
         <span class="flash-timer__seg"><b data-s>00</b><i>s</i></span>
       </div>
     </div>
+    <p class="muted" style="margin:10px 0 0;" data-i18n="deals_lead">Limited-time price drops on authentic hardware.</p>
+  </div>
+</section>
 
+<section class="section flash-v2" style="padding-top:32px;">
+  <div class="container">
     <div class="deal-grid">
       <?php foreach ($deals as $p): include __DIR__ . '/../includes/partials/deal-card.php'; endforeach; ?>
     </div>

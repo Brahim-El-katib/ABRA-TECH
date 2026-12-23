@@ -15,7 +15,7 @@
     "stock": 15,
     "target": "Students, home users",
     "use": "Study, Office, browsing, video calls",
-    "image": "HP-Laptop-15.png",
+    "image": "HP-Laptop-15.webp",
     "spec": {
       "cpu": "AMD Ryzen 5 7520U",
       "gpu": "AMD Radeon 610M",
@@ -54,7 +54,7 @@
     "stock": 18,
     "target": "Students, office users",
     "use": "Multitasking, spreadsheets, hybrid work",
-    "image": "Lenovo-IdeaPad-Slim-3.png",
+    "image": "Lenovo-IdeaPad-Slim-3.webp",
     "spec": {
       "cpu": "Intel Core i5-13420H",
       "gpu": "Intel UHD Graphics",
@@ -93,7 +93,7 @@
     "stock": 14,
     "target": "Students, home and office users",
     "use": "Everyday productivity, learning, media",
-    "image": "ASUS-Vivobook-15-X1504VA.png",
+    "image": "ASUS-Vivobook-15-X1504VA.webp",
     "spec": {
       "cpu": "Intel Core 5 120U",
       "gpu": "Intel Graphics",
@@ -132,7 +132,7 @@
     "stock": 10,
     "target": "Office users, students",
     "use": "Productivity, light creative work",
-    "image": "Acer-Aspire-5-A515-58M.png",
+    "image": "Acer-Aspire-5-A515-58M.webp",
     "spec": {
       "cpu": "Intel Core i5-1335U",
       "gpu": "Intel Iris Xe",
@@ -171,7 +171,7 @@
     "stock": 12,
     "target": "Office and home users",
     "use": "Business apps, study, smooth everyday use",
-    "image": "Dell-Inspiron-15-3530.png",
+    "image": "Dell-Inspiron-15-3530.webp",
     "spec": {
       "cpu": "Intel Core i5-1334U",
       "gpu": "Intel Iris Xe",
@@ -210,7 +210,7 @@
     "stock": 8,
     "target": "Professionals, office users",
     "use": "Large-screen productivity, travel",
-    "image": "MSI-Modern-15-B13M.png",
+    "image": "MSI-Modern-15-B13M.webp",
     "spec": {
       "cpu": "Intel Core i5-13420H",
       "gpu": "Intel UHD Graphics",
@@ -249,7 +249,7 @@
     "stock": 10,
     "target": "Professionals, students, creators",
     "use": "Mobile work, coding, photo editing",
-    "image": "Apple-MacBook-Air-M2.png",
+    "image": "Apple-MacBook-Air-M2.webp",
     "spec": {
       "cpu": "Apple M3 8-core CPU",
       "gpu": "8-core integrated GPU",
@@ -288,7 +288,7 @@
     "stock": 6,
     "target": "Professionals, educators, students",
     "use": "Presentations, notes, flexible work",
-    "image": "HP-Victus-15-fa1000nk.png",
+    "image": "HP-Victus-15-fa1000nk.webp",
     "spec": {
       "cpu": "Intel Core i7-1355U",
       "gpu": "Intel Iris Xe",
@@ -327,7 +327,7 @@
     "stock": 12,
     "target": "Gamers, creators",
     "use": "1080p gaming, streaming, editing",
-    "image": "ASUS-TUF-Gaming-F15-FX507.png",
+    "image": "ASUS-TUF-Gaming-F15-FX507.webp",
     "spec": {
       "cpu": "AMD Ryzen 7 7435HS",
       "gpu": "NVIDIA GeForce RTX 4050 6 GB",
@@ -366,7 +366,7 @@
     "stock": 8,
     "target": "Gamers, creators",
     "use": "AAA gaming, 3D work, video editing",
-    "image": "Lenovo-LOQ-15IRX9.png",
+    "image": "Lenovo-LOQ-15IRX9.webp",
     "spec": {
       "cpu": "Intel Core i7-13650HX",
       "gpu": "NVIDIA GeForce RTX 4060 8 GB",
@@ -405,7 +405,7 @@
     "stock": 8,
     "target": "Gamers, students",
     "use": "Portable gaming, engineering apps",
-    "image": "MSI-Katana-17-B13VFK.png",
+    "image": "MSI-Katana-17-B13VFK.webp",
     "spec": {
       "cpu": "Intel Core i7-13620H",
       "gpu": "NVIDIA GeForce RTX 4060 8 GB",
@@ -444,7 +444,7 @@
     "stock": 4,
     "target": "Creative professionals, developers",
     "use": "4K/8K editing, design, software development",
-    "image": "Apple-MacBook-Pro-14-M3.png",
+    "image": "Apple-MacBook-Pro-14-M3.webp",
     "spec": {
       "cpu": "Apple M4 Pro 12-core CPU",
       "gpu": "16-core integrated GPU",
@@ -483,7 +483,7 @@
     "stock": 10,
     "target": "Students, home users",
     "use": "Study and basic office",
-    "image": "Xiaomi-A22i.png",
+    "image": "Xiaomi-A22i.webp",
     "spec": {
       "display": "21.45 in",
       "resolution": "1920×1080",
@@ -517,7 +517,7 @@
     "stock": 10,
     "target": "Home and office users",
     "use": "Office and media",
-    "image": "Samsung-Essential-Monitor-S3-24.png",
+    "image": "Samsung-Essential-Monitor-S3-24.webp",
     "spec": {
       "display": "24 in",
       "resolution": "1920×1080",
@@ -551,7 +551,7 @@
     "stock": 10,
     "target": "Office users, students",
     "use": "Productivity and study",
-    "image": "LG-24MR400-B.png",
+    "image": "LG-24MR400-B.webp",
     "spec": {
       "display": "23.8 in",
       "resolution": "1920×1080",
@@ -585,7 +585,7 @@
     "stock": 10,
     "target": "Gamers",
     "use": "Competitive gaming",
-    "image": "AOC-Gaming-24G2SPAE.png",
+    "image": "AOC-Gaming-24G2SPAE.webp",
     "spec": {
       "display": "23.8 in",
       "resolution": "1920×1080",
@@ -619,7 +619,7 @@
     "stock": 10,
     "target": "Gamers, students",
     "use": "Gaming and entertainment",
-    "image": "BenQ-MOBIUZ-EX240N.png",
+    "image": "BenQ-MOBIUZ-EX240N.webp",
     "spec": {
       "display": "23.8 in",
       "resolution": "1920×1080",
@@ -653,7 +653,7 @@
     "stock": 10,
     "target": "Competitive gamers",
     "use": "Esports and fast games",
-    "image": "MSI-G255F.png",
+    "image": "MSI-G255F.webp",
     "spec": {
       "display": "24.5 in",
       "resolution": "1920×1080",
@@ -687,7 +687,7 @@
     "stock": 10,
     "target": "Gamers, creators",
     "use": "QHD gaming and work",
-    "image": "AOC-Q27G2E.png",
+    "image": "AOC-Q27G2E.webp",
     "spec": {
       "display": "27 in",
       "resolution": "2560×1440",
@@ -721,7 +721,7 @@
     "stock": 10,
     "target": "Gamers, creators",
     "use": "Color-rich QHD gaming",
-    "image": "LG-UltraGear-27GP850-B.png",
+    "image": "LG-UltraGear-27GP850-B.webp",
     "spec": {
       "display": "27 in",
       "resolution": "2560×1440",
@@ -755,7 +755,7 @@
     "stock": 10,
     "target": "Immersion-focused gamers",
     "use": "Gaming and simulation",
-    "image": "Samsung-Odyssey-G5-32.png",
+    "image": "Samsung-Odyssey-G5-32.webp",
     "spec": {
       "display": "32 in curved",
       "resolution": "2560×1440",
@@ -789,7 +789,7 @@
     "stock": 10,
     "target": "Designers, creators",
     "use": "Color-critical design",
-    "image": "BenQ-DesignVue-PD2705Q.png",
+    "image": "BenQ-DesignVue-PD2705Q.webp",
     "spec": {
       "display": "27 in",
       "resolution": "2560×1440",
@@ -823,7 +823,7 @@
     "stock": 6,
     "target": "Home users",
     "use": "Streaming, sport, console gaming",
-    "image": "Samsung-Crystal-UHD-50-DU8000.png",
+    "image": "Samsung-Crystal-UHD-50-DU8000.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -860,7 +860,7 @@
     "stock": 6,
     "target": "Families, home users",
     "use": "Bright-room TV, streaming",
-    "image": "Samsung-QLED-55-Q6F.png",
+    "image": "Samsung-QLED-55-Q6F.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -897,7 +897,7 @@
     "stock": 6,
     "target": "Families",
     "use": "TV, streaming, casual gaming",
-    "image": "LG-UHD-AI-55-UT8000.png",
+    "image": "LG-UHD-AI-55-UT8000.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -934,7 +934,7 @@
     "stock": 6,
     "target": "Premium home cinema users, gamers",
     "use": "Movies and 4K/120 gaming",
-    "image": "LG-OLED-evo-C4-55.png",
+    "image": "LG-OLED-evo-C4-55.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -971,7 +971,7 @@
     "stock": 6,
     "target": "Families, cinema fans",
     "use": "Large-room movies and sport",
-    "image": "Sony-BRAVIA-3-65.png",
+    "image": "Sony-BRAVIA-3-65.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -1008,7 +1008,7 @@
     "stock": 6,
     "target": "Home users",
     "use": "Streaming and broadcast TV",
-    "image": "Sony-BRAVIA-2-55.png",
+    "image": "Sony-BRAVIA-2-55.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -1045,7 +1045,7 @@
     "stock": 6,
     "target": "Value-focused families",
     "use": "Streaming and everyday TV",
-    "image": "Xiaomi-TV-A-Pro-55-2025.png",
+    "image": "Xiaomi-TV-A-Pro-55-2025.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -1082,7 +1082,7 @@
     "stock": 6,
     "target": "Families, gamers",
     "use": "Big-screen entertainment",
-    "image": "TCL-QLED-65-C655.png",
+    "image": "TCL-QLED-65-C655.webp",
     "spec": {
       "cpu": "Integrated TV SoC",
       "gpu": "Integrated graphics",
@@ -1119,7 +1119,7 @@
     "stock": 6,
     "target": "Office users, SMEs",
     "use": "Compact business computing",
-    "image": "HP-Pro-Mini-400-G9.png",
+    "image": "HP-Pro-Mini-400-G9.webp",
     "spec": {
       "cpu": "Intel Core i5-13500T",
       "gpu": "Intel UHD 770",
@@ -1157,7 +1157,7 @@
     "stock": 6,
     "target": "Businesses, professionals",
     "use": "Managed office deployment",
-    "image": "Dell-OptiPlex-7020-SFF.png",
+    "image": "Dell-OptiPlex-7020-SFF.webp",
     "spec": {
       "cpu": "Intel Core i5-14500",
       "gpu": "Intel UHD 770",
@@ -1195,7 +1195,7 @@
     "stock": 6,
     "target": "Office users, SMEs",
     "use": "Office productivity and expansion",
-    "image": "Lenovo-ThinkCentre-neo-50t-Gen-5.png",
+    "image": "Lenovo-ThinkCentre-neo-50t-Gen-5.webp",
     "spec": {
       "cpu": "Intel Core i5-14400",
       "gpu": "Intel UHD 730",
@@ -1233,7 +1233,7 @@
     "stock": 6,
     "target": "Home and office users",
     "use": "Clean desk, family productivity",
-    "image": "HP-All-in-One-24-cr.png",
+    "image": "HP-All-in-One-24-cr.webp",
     "spec": {
       "cpu": "AMD Ryzen 5 7520U",
       "gpu": "AMD Radeon 610M",
@@ -1271,7 +1271,7 @@
     "stock": 6,
     "target": "Creators, premium offices",
     "use": "Design, media, premium reception",
-    "image": "Apple-iMac-24-M4.png",
+    "image": "Apple-iMac-24-M4.webp",
     "spec": {
       "cpu": "Apple M4 10-core CPU",
       "gpu": "10-core integrated GPU",
@@ -1309,7 +1309,7 @@
     "stock": 6,
     "target": "Gamers, creators",
     "use": "1440p gaming, streaming, rendering",
-    "image": "ASUS-ROG-G16CHR.png",
+    "image": "ASUS-ROG-G16CHR.webp",
     "spec": {
       "cpu": "Intel Core i7-14700F",
       "gpu": "NVIDIA GeForce RTX 4060 8 GB",
@@ -1347,7 +1347,7 @@
     "stock": 10,
     "target": "Budget users, students",
     "use": "Notifications, basic fitness",
-    "image": "Redmi-Watch-5-Active.png",
+    "image": "Redmi-Watch-5-Active.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1385,7 +1385,7 @@
     "stock": 10,
     "target": "Students, active users",
     "use": "Fitness and long battery",
-    "image": "Amazfit-Bip-5.png",
+    "image": "Amazfit-Bip-5.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1423,7 +1423,7 @@
     "stock": 10,
     "target": "Fitness users, professionals",
     "use": "Workouts, sleep, daily style",
-    "image": "HUAWEI-Watch-Fit-3.png",
+    "image": "HUAWEI-Watch-Fit-3.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1461,7 +1461,7 @@
     "stock": 10,
     "target": "Android users",
     "use": "Apps, maps, fitness",
-    "image": "Xiaomi-Watch-2.png",
+    "image": "Xiaomi-Watch-2.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1499,7 +1499,7 @@
     "stock": 10,
     "target": "Android users",
     "use": "Health, notifications, compact wear",
-    "image": "Samsung-Galaxy-Watch-FE.png",
+    "image": "Samsung-Galaxy-Watch-FE.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1537,7 +1537,7 @@
     "stock": 10,
     "target": "Professionals, athletes",
     "use": "Long battery, outdoor fitness",
-    "image": "HUAWEI-Watch-GT-5-46mm.png",
+    "image": "HUAWEI-Watch-GT-5-46mm.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1575,7 +1575,7 @@
     "stock": 10,
     "target": "Android professionals",
     "use": "Health, navigation, productivity",
-    "image": "Samsung-Galaxy-Watch7-44mm.png",
+    "image": "Samsung-Galaxy-Watch7-44mm.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1613,7 +1613,7 @@
     "stock": 10,
     "target": "iPhone users, families",
     "use": "Fitness, safety, notifications",
-    "image": "Apple-Watch-SE-2-44mm.png",
+    "image": "Apple-Watch-SE-2-44mm.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1651,7 +1651,7 @@
     "stock": 10,
     "target": "Fitness enthusiasts",
     "use": "Readiness, GPS, long battery",
-    "image": "Amazfit-Balance.png",
+    "image": "Amazfit-Balance.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1689,7 +1689,7 @@
     "stock": 10,
     "target": "iPhone users, professionals",
     "use": "Health, communication, fitness",
-    "image": "Apple-Watch-Series-10-46mm.png",
+    "image": "Apple-Watch-Series-10-46mm.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1727,7 +1727,7 @@
     "stock": 10,
     "target": "Outdoor athletes, professionals",
     "use": "Adventure, endurance, navigation",
-    "image": "Samsung-Galaxy-Watch-Ultra.png",
+    "image": "Samsung-Galaxy-Watch-Ultra.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1765,7 +1765,7 @@
     "stock": 10,
     "target": "Athletes, explorers, iPhone users",
     "use": "Diving, endurance, navigation",
-    "image": "Apple-Watch-Ultra-2.png",
+    "image": "Apple-Watch-Ultra-2.webp",
     "spec": {
       "cpu": "Wearable SoC; model-specific",
       "gpu": "Integrated",
@@ -1803,7 +1803,7 @@
     "stock": 8,
     "target": "Budget gamers",
     "use": "Large PS4 library",
-    "image": "PlayStation-4-Slim-500GB.png",
+    "image": "PlayStation-4-Slim-500GB.webp",
     "spec": {
       "cpu": "AMD Jaguar 8-core",
       "gpu": "AMD GCN 1.84 TFLOPS",
@@ -1840,7 +1840,7 @@
     "stock": 8,
     "target": "Families, budget gamers",
     "use": "PS4 games and media",
-    "image": "PlayStation-4-Slim-1TB.png",
+    "image": "PlayStation-4-Slim-1TB.webp",
     "spec": {
       "cpu": "AMD Jaguar 8-core",
       "gpu": "AMD GCN 1.84 TFLOPS",
@@ -1877,7 +1877,7 @@
     "stock": 8,
     "target": "Value gamers with 4K TV",
     "use": "Enhanced PS4 gaming",
-    "image": "PlayStation-4-Pro-1TB.png",
+    "image": "PlayStation-4-Pro-1TB.webp",
     "spec": {
       "cpu": "AMD Jaguar 8-core",
       "gpu": "AMD GCN 4.2 TFLOPS",
@@ -1914,7 +1914,7 @@
     "stock": 8,
     "target": "Families, local multiplayer users",
     "use": "Couch co-op and PS4 Pro titles",
-    "image": "PlayStation-4-Pro-1TB-Two-Controllers.png",
+    "image": "PlayStation-4-Pro-1TB-Two-Controllers.webp",
     "spec": {
       "cpu": "AMD Jaguar 8-core",
       "gpu": "AMD GCN 4.2 TFLOPS",
@@ -1951,7 +1951,7 @@
     "stock": 8,
     "target": "Digital-first gamers",
     "use": "4K gaming, fast downloads",
-    "image": "PlayStation-5-Slim-Digital-Edition.png",
+    "image": "PlayStation-5-Slim-Digital-Edition.webp",
     "spec": {
       "cpu": "AMD Zen 2 8-core",
       "gpu": "AMD RDNA 2 10.3 TFLOPS",
@@ -1988,7 +1988,7 @@
     "stock": 8,
     "target": "Console gamers, collectors",
     "use": "4K gaming and physical discs",
-    "image": "PlayStation-5-Slim-Standard-Edition.png",
+    "image": "PlayStation-5-Slim-Standard-Edition.webp",
     "spec": {
       "cpu": "AMD Zen 2 8-core",
       "gpu": "AMD RDNA 2 10.3 TFLOPS",
@@ -2025,7 +2025,7 @@
     "stock": 20,
     "target": "Office users, students",
     "use": "Everyday typing",
-    "image": "logitech-logitech-k120-wired-keyboard-920-002508.png",
+    "image": "logitech-logitech-k120-wired-keyboard-920-002508.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/Linux compatible",
@@ -2056,7 +2056,7 @@
     "stock": 20,
     "target": "Mobile professionals, students",
     "use": "Multi-device typing",
-    "image": "logitech-logitech-pebble-keys-2-k380s-920-011851.png",
+    "image": "logitech-logitech-pebble-keys-2-k380s-920-011851.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/iPadOS/Android",
@@ -2087,7 +2087,7 @@
     "stock": 20,
     "target": "Professionals, creators",
     "use": "Premium productivity",
-    "image": "logitech-logitech-mx-keys-s-920-011563.png",
+    "image": "logitech-logitech-mx-keys-s-920-011563.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/Linux",
@@ -2118,7 +2118,7 @@
     "stock": 20,
     "target": "Gamers",
     "use": "Gaming and multimedia",
-    "image": "logitech-logitech-g213-prodigy-920-008093.png",
+    "image": "logitech-logitech-g213-prodigy-920-008093.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows",
@@ -2149,7 +2149,7 @@
     "stock": 20,
     "target": "Gamers",
     "use": "Competitive gaming",
-    "image": "hyperx-hyperx-alloy-origins-core-4p5p3aa.png",
+    "image": "hyperx-hyperx-alloy-origins-core-4p5p3aa.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC, PS5, Xbox",
@@ -2180,7 +2180,7 @@
     "stock": 20,
     "target": "Budget gamers",
     "use": "Compact gaming setup",
-    "image": "redragon-redragon-k552-kumara-k552-rgb.png",
+    "image": "redragon-redragon-k552-kumara-k552-rgb.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows",
@@ -2211,7 +2211,7 @@
     "stock": 20,
     "target": "Students, offices",
     "use": "Basic navigation",
-    "image": "logitech-logitech-m90-wired-mouse-910-001793.png",
+    "image": "logitech-logitech-m90-wired-mouse-910-001793.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/Linux",
@@ -2242,7 +2242,7 @@
     "stock": 20,
     "target": "Students, office users",
     "use": "Quiet mobile work",
-    "image": "logitech-logitech-m240-silent-bluetooth-910-007119.png",
+    "image": "logitech-logitech-m240-silent-bluetooth-910-007119.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/ChromeOS/iPadOS/Android",
@@ -2273,7 +2273,7 @@
     "stock": 20,
     "target": "Home and office users",
     "use": "Reliable wireless navigation",
-    "image": "logitech-logitech-m171-wireless-mouse-910-004424.png",
+    "image": "logitech-logitech-m171-wireless-mouse-910-004424.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/Linux",
@@ -2304,7 +2304,7 @@
     "stock": 20,
     "target": "Gamers, students",
     "use": "Wireless esports",
-    "image": "logitech-logitech-g305-lightspeed-910-005282.png",
+    "image": "logitech-logitech-g305-lightspeed-910-005282.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS",
@@ -2335,7 +2335,7 @@
     "stock": 20,
     "target": "Gamers, power users",
     "use": "MMO, FPS, productivity",
-    "image": "logitech-logitech-g502-x-wired-910-006138.png",
+    "image": "logitech-logitech-g502-x-wired-910-006138.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS",
@@ -2366,7 +2366,7 @@
     "stock": 20,
     "target": "Competitive gamers",
     "use": "FPS esports",
-    "image": "razer-razer-deathadder-v3-rz01-04640100.png",
+    "image": "razer-razer-deathadder-v3-rz01-04640100.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows",
@@ -2397,7 +2397,7 @@
     "stock": 20,
     "target": "Students, commuters",
     "use": "Music and calls",
-    "image": "jbl-jbl-tune-520bt-jblt520btblk.png",
+    "image": "jbl-jbl-tune-520bt-jblt520btblk.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Phones, tablets, computers",
@@ -2429,7 +2429,7 @@
     "stock": 20,
     "target": "Students, commuters",
     "use": "Music, calls, travel",
-    "image": "anker-soundcore-p20i-a3949.png",
+    "image": "anker-soundcore-p20i-a3949.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Android/iOS/PC",
@@ -2461,7 +2461,7 @@
     "stock": 20,
     "target": "Android users",
     "use": "Commute and calls",
-    "image": "samsung-samsung-galaxy-buds-fe-sm-r400.png",
+    "image": "samsung-samsung-galaxy-buds-fe-sm-r400.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Android; best with Galaxy",
@@ -2493,7 +2493,7 @@
     "stock": 20,
     "target": "Gamers",
     "use": "Long gaming sessions",
-    "image": "hyperx-hyperx-cloud-iii-wired-727a8aa.png",
+    "image": "hyperx-hyperx-cloud-iii-wired-727a8aa.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC, PS5, Xbox, Switch, mobile",
@@ -2525,7 +2525,7 @@
     "stock": 20,
     "target": "Competitive gamers, streamers",
     "use": "Wireless gaming and voice",
-    "image": "logitech-logitech-g-pro-x-wireless-981-000907.png",
+    "image": "logitech-logitech-g-pro-x-wireless-981-000907.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC, PS5, PS4, Switch",
@@ -2557,7 +2557,7 @@
     "stock": 20,
     "target": "Gamers, creators",
     "use": "Multi-platform gaming",
-    "image": "steelseries-steelseries-arctis-nova-7-61553.png",
+    "image": "steelseries-steelseries-arctis-nova-7-61553.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC, PS5, Switch, mobile",
@@ -2589,7 +2589,7 @@
     "stock": 20,
     "target": "Students, creators",
     "use": "Interviews, lessons, mobile video",
-    "image": "boya-boya-by-m1-pro-ii-lavalier-by-m1-pro-ii.png",
+    "image": "boya-boya-by-m1-pro-ii-lavalier-by-m1-pro-ii.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Camera, phone, PC with adapter",
@@ -2621,7 +2621,7 @@
     "stock": 20,
     "target": "New creators, students",
     "use": "Voice-over, calls, starter podcast",
-    "image": "fifine-fifine-k669b-usb-microphone-k669b.png",
+    "image": "fifine-fifine-k669b-usb-microphone-k669b.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "Windows/macOS/PS4",
@@ -2653,7 +2653,7 @@
     "stock": 20,
     "target": "Streamers, creators",
     "use": "Streaming, podcast, voice-over",
-    "image": "hyperx-hyperx-solocast-hmis1x-xx-bk-g.png",
+    "image": "hyperx-hyperx-solocast-hmis1x-xx-bk-g.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC, PS5, macOS",
@@ -2685,7 +2685,7 @@
     "stock": 20,
     "target": "Streamers, gamers",
     "use": "Streaming and game chat",
-    "image": "logitech-logitech-g-yeti-orb-988-000552.png",
+    "image": "logitech-logitech-g-yeti-orb-988-000552.webp",
     "spec": {
       "battery": "Model-dependent; wired products require no battery",
       "os": "PC/macOS",
@@ -2716,7 +2716,7 @@
     "stock": 8,
     "target": "Gamers exigeants, pro-gaming, streamers",
     "use": "Gaming intensif, longues sessions, streaming",
-    "image": "razer-iskur-v2.png",
+    "image": "razer-iskur-v2.webp",
     "spec": {
       "subtype": "Chaise Gaming Premium",
       "core": "Structure acier renforcée + mousse haute densité",
@@ -2745,7 +2745,7 @@
     "stock": 14,
     "target": "Gamers, télétravailleurs",
     "use": "Gaming quotidien, bureau, confort longue durée",
-    "image": "corsair-tc100-relaxed.png",
+    "image": "corsair-tc100-relaxed.webp",
     "spec": {
       "subtype": "Chaise Gaming Confort",
       "core": "Assise large ergonomique, mousse moulée",
@@ -2774,7 +2774,7 @@
     "stock": 18,
     "target": "Gamers occasionnels, étudiants",
     "use": "Gaming, bureau, usage polyvalent",
-    "image": "cooler-master-caliber-r3.png",
+    "image": "cooler-master-caliber-r3.webp",
     "spec": {
       "subtype": "Chaise Gaming Standard",
       "core": "Structure métal, mousse dense",
@@ -2803,7 +2803,7 @@
     "stock": 22,
     "target": "Débutants, budget serré",
     "use": "Gaming occasionnel, bureau",
-    "image": "thunderx3-tc3.png",
+    "image": "thunderx3-tc3.webp",
     "spec": {
       "subtype": "Chaise Gaming Entrée de Gamme",
       "core": "Structure renforcée, mousse standard",

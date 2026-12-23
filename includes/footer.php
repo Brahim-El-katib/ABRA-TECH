@@ -96,7 +96,7 @@ $socialLinksHtml = '
 </a>
 <?php endif; ?>
 
-<script src="<?= asset('js/i18n.js') ?>" defer></script>
-<script src="<?= asset('js/main.js') ?>" defer></script>
+<script src="<?= asset('js/i18n.js') ?>?v=11" defer></script>
+<script src="<?= asset('js/main.js') ?>?v=11" defer></script>
 </body>
 </html>
