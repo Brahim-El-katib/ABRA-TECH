@@ -13,85 +13,103 @@ $categoryBanner = category_display_data();
 // Minimal luxury hero: NO upfront price clutter, NO side queue distraction
 $heroSpecs = [
     [
-        'slug'     => 'sony-playstation-5-slim-digital-edition-cfi-2016b',
-        'label'    => 'PlayStation',
-        'title'    => 'PlayStation 5',
-        'subtitle' => 'Slim & DualSense.',
-        'desc'     => 'Ultra-fast SSD loading, 4K HDR immersion, and next-gen haptic precision.',
-        'image'    => asset('img/hero/showcase-ps5.webp'),
-        'accent'   => 'rgba(255, 138, 30, 0.24)',
+        'slug'      => 'sony-playstation-5-slim-digital-edition-cfi-2016b',
+        'label'     => 'PlayStation',
+        'watermark' => 'GAMING',
+        'title'     => 'PlayStation 5',
+        'subtitle'  => 'Slim & DualSense.',
+        'desc'      => 'Ultra-fast SSD loading, 4K HDR immersion, and next-gen haptic precision.',
+        'image'     => asset('img/hero/showcase-ps5.webp') . '?v=3',
+        'accent'    => 'rgba(255, 138, 30, 0.24)',
+        'accentLt'  => 'rgba(59, 130, 246, 0.14)',
     ],
     [
-        'slug'     => 'apple-apple-macbook-pro-14-m4-pro-mx2e3',
-        'label'    => 'Laptop',
-        'title'    => 'MacBook Pro 14',
-        'subtitle' => 'M4 Pro Power.',
-        'desc'     => 'Space Black aluminum crafted for pro creators, developers, and all-day speed.',
-        'image'    => asset('img/hero/showcase-laptop.webp'),
-        'accent'   => 'rgba(255, 148, 56, 0.22)',
+        'slug'      => 'apple-apple-macbook-pro-14-m4-pro-mx2e3',
+        'label'     => 'Laptop',
+        'watermark' => 'LAPTOP',
+        'title'     => 'MacBook Pro 14',
+        'subtitle'  => 'M4 Pro Power.',
+        'desc'      => 'Space Black aluminum crafted for pro creators, developers, and all-day speed.',
+        'image'     => asset('img/hero/showcase-laptop.webp') . '?v=3',
+        'accent'    => 'rgba(255, 148, 56, 0.22)',
+        'accentLt'  => 'rgba(234, 126, 20, 0.13)',
     ],
     [
-        'slug'     => 'asus-asus-rog-g16chr-g16chr-71470f',
-        'label'    => 'Desktop PC',
-        'title'    => 'ASUS ROG Tower',
-        'subtitle' => 'RTX Performance.',
-        'desc'     => 'Brushed gunmetal desktop power engineered for high-refresh gaming and creation.',
-        'image'    => asset('img/hero/showcase-pc.webp'),
-        'accent'   => 'rgba(255, 112, 36, 0.24)',
+        'slug'      => 'asus-asus-rog-g16chr-g16chr-71470f',
+        'label'     => 'Desktop PC',
+        'watermark' => 'DESKTOP',
+        'title'     => 'ASUS ROG Tower',
+        'subtitle'  => 'RTX Performance.',
+        'desc'      => 'Brushed gunmetal desktop power engineered for high-refresh gaming and creation.',
+        'image'     => asset('img/hero/showcase-pc.webp') . '?v=3',
+        'accent'    => 'rgba(255, 112, 36, 0.24)',
+        'accentLt'  => 'rgba(234, 88, 12, 0.13)',
     ],
     [
-        'slug'     => 'lg-lg-oled-evo-c4-55-oled55c46la',
-        'label'    => 'Smart TV',
-        'title'    => 'LG OLED evo',
-        'subtitle' => 'Pure 4K Cinema.',
-        'desc'     => 'Frameless living-room clarity with infinite contrast and Dolby Atmos sound.',
-        'image'    => asset('img/hero/showcase-tv.webp'),
-        'accent'   => 'rgba(72, 180, 210, 0.22)',
+        'slug'      => 'lg-lg-oled-evo-c4-55-oled55c46la',
+        'label'     => 'Smart TV',
+        'watermark' => 'CINEMA',
+        'title'     => 'LG OLED evo',
+        'subtitle'  => 'Pure 4K Cinema.',
+        'desc'      => 'Frameless living-room clarity with infinite contrast and Dolby Atmos sound.',
+        'image'     => asset('img/hero/showcase-tv.webp') . '?v=3',
+        'accent'    => 'rgba(56, 189, 208, 0.22)',
+        'accentLt'  => 'rgba(14, 165, 233, 0.13)',
     ],
     [
-        'slug'     => 'samsung-samsung-odyssey-g5-32-ls32cg552euxen',
-        'label'    => 'Monitor',
-        'title'    => 'Odyssey G5',
-        'subtitle' => '32" Curved QHD.',
-        'desc'     => 'Immersive 1000R curve and silky 165Hz clarity built for competitive focus.',
-        'image'    => asset('img/hero/showcase-monitor.webp'),
-        'accent'   => 'rgba(255, 158, 44, 0.24)',
+        'slug'      => 'samsung-samsung-odyssey-g5-32-ls32cg552euxen',
+        'label'     => 'Monitor',
+        'watermark' => 'MONITOR',
+        'title'     => 'Odyssey G5',
+        'subtitle'  => '32" Curved QHD.',
+        'desc'      => 'Immersive 1000R curve and silky 165Hz clarity built for competitive focus.',
+        'image'     => asset('img/hero/showcase-monitor.webp') . '?v=3',
+        'accent'    => 'rgba(255, 158, 44, 0.24)',
+        'accentLt'  => 'rgba(217, 119, 6, 0.14)',
     ],
     [
-        'slug'     => 'apple-apple-watch-ultra-2-mx4p3',
-        'label'    => 'Smart Watch',
-        'title'    => 'Watch Ultra 2',
-        'subtitle' => 'Titanium Precision.',
-        'desc'     => 'Rugged everyday intelligence with crisp OLED brightness and multi-day endurance.',
-        'image'    => asset('img/hero/showcase-watch.webp'),
-        'accent'   => 'rgba(255, 130, 28, 0.24)',
+        'slug'      => 'apple-apple-watch-ultra-2-mx4p3',
+        'label'     => 'Smart Watch',
+        'watermark' => 'WATCH',
+        'title'     => 'Watch Ultra 2',
+        'subtitle'  => 'Titanium Precision.',
+        'desc'      => 'Rugged everyday intelligence with crisp OLED brightness and multi-day endurance.',
+        'image'     => asset('img/hero/showcase-watch.webp') . '?v=3',
+        'accent'    => 'rgba(255, 130, 28, 0.24)',
+        'accentLt'  => 'rgba(234, 88, 12, 0.13)',
     ],
     [
-        'slug'     => 'hyperx-hyperx-cloud-iii-wired-727a8aa',
-        'label'    => 'Audio',
-        'title'    => 'HyperX Cloud III',
-        'subtitle' => 'Spatial Clarity.',
-        'desc'     => 'Studio-tuned 53mm drivers with memory foam comfort for marathon sessions.',
-        'image'    => asset('img/hero/showcase-headset.webp'),
-        'accent'   => 'rgba(255, 118, 42, 0.22)',
+        'slug'      => 'hyperx-hyperx-cloud-iii-wired-727a8aa',
+        'label'     => 'Audio',
+        'watermark' => 'AUDIO',
+        'title'     => 'HyperX Cloud III',
+        'subtitle'  => 'Spatial Clarity.',
+        'desc'      => 'Studio-tuned 53mm drivers with memory foam comfort for marathon sessions.',
+        'image'     => asset('img/hero/showcase-headset.webp') . '?v=3',
+        'accent'    => 'rgba(255, 118, 42, 0.22)',
+        'accentLt'  => 'rgba(100, 116, 139, 0.15)',
     ],
     [
-        'slug'     => 'razer-razer-iskur-v2-rz38-04900100',
-        'label'    => 'Gaming Chair',
-        'title'    => 'Razer Iskur V2',
-        'subtitle' => 'Ergonomic Form.',
-        'desc'     => 'Adaptive lumbar support and breathable leatherette sculpted for long hours.',
-        'image'    => asset('img/hero/showcase-chair.webp'),
-        'accent'   => 'rgba(255, 142, 36, 0.22)',
+        'slug'      => 'razer-razer-iskur-v2-rz38-04900100',
+        'label'     => 'Gaming Chair',
+        'watermark' => 'COMFORT',
+        'title'     => 'Razer Iskur V2',
+        'subtitle'  => 'Ergonomic Form.',
+        'desc'      => 'Adaptive lumbar support and breathable leatherette sculpted for long hours.',
+        'image'     => asset('img/hero/showcase-chair.webp') . '?v=3',
+        'accent'    => 'rgba(255, 142, 36, 0.22)',
+        'accentLt'  => 'rgba(71, 85, 105, 0.14)',
     ],
     [
-        'slug'     => 'hyperx-hyperx-alloy-origins-core-4p5p3aa',
-        'label'    => 'Keyboard',
-        'title'    => 'Mechanical TKL',
-        'subtitle' => 'Crafted Aluminum.',
-        'desc'     => 'Tactile precision, full brushed chassis, and warm understated backlighting.',
-        'image'    => asset('img/hero/showcase-keyboard.webp'),
-        'accent'   => 'rgba(255, 166, 48, 0.24)',
+        'slug'      => 'hyperx-hyperx-alloy-origins-core-4p5p3aa',
+        'label'     => 'Keyboard',
+        'watermark' => 'KEYBOARD',
+        'title'     => 'Mechanical TKL',
+        'subtitle'  => 'Crafted Aluminum.',
+        'desc'      => 'Tactile precision, full brushed chassis, and warm understated backlighting.',
+        'image'     => asset('img/hero/showcase-keyboard.webp') . '?v=4',
+        'accent'    => 'rgba(255, 166, 48, 0.24)',
+        'accentLt'  => 'rgba(217, 119, 6, 0.13)',
     ],
 ];
 
@@ -100,13 +118,15 @@ foreach ($heroSpecs as $spec) {
     $prod = $productManager->findBySlug($spec['slug']);
     if (!$prod) continue;
     $heroItems[] = [
-        'label'    => $spec['label'],
-        'title'    => $spec['title'],
-        'subtitle' => $spec['subtitle'],
-        'desc'     => $spec['desc'],
-        'image'    => $spec['image'],
-        'accent'   => $spec['accent'],
-        'url'      => product_url($prod),
+        'label'     => $spec['label'],
+        'watermark' => $spec['watermark'],
+        'title'     => $spec['title'],
+        'subtitle'  => $spec['subtitle'],
+        'desc'      => $spec['desc'],
+        'image'     => $spec['image'],
+        'accent'    => $spec['accent'],
+        'accentLt'  => $spec['accentLt'],
+        'url'       => product_url($prod),
     ];
 }
 $firstHero = $heroItems[0] ?? null;
@@ -116,7 +136,7 @@ require __DIR__ . '/includes/header.php';
 
 <?php if ($firstHero): ?>
 <!-- Minimal Luxury Auto-Cycling Hero Showcase -->
-<section class="hero-pure" id="heroShowcase" style="--hero-accent: <?= h($firstHero['accent']) ?>;" aria-label="Featured ABRA TECH collection">
+<section class="hero-pure" id="heroShowcase" style="--hero-accent: <?= h($firstHero['accent']) ?>; --hero-accent-lt: <?= h($firstHero['accentLt']) ?>;" aria-label="Featured ABRA TECH collection">
   <div class="hero-pure__ambient" aria-hidden="true">
     <div class="hero-pure__glow"></div>
   </div>
@@ -133,16 +153,17 @@ require __DIR__ . '/includes/header.php';
         <p class="hero-pure__desc hero-pure__fade" id="heroDesc"><?= h($firstHero['desc']) ?></p>
 
         <div class="hero-pure__actions">
-          <a class="btn btn--primary btn--lg" id="heroViewBtn" href="<?= h($firstHero['url']) ?>">
+          <a class="btn btn--primary" id="heroViewBtn" href="<?= h($firstHero['url']) ?>">
             <span data-i18n="hero_explore">Explore product</span>
             <?= icon_3d('arrow-right', 16) ?>
           </a>
-          <a class="btn btn--ghost btn--lg" href="<?= page_url('categorie.php') ?>" data-i18n="hero_browse">Browse store</a>
+          <a class="btn btn--ghost" href="<?= page_url('categorie.php') ?>" data-i18n="hero_browse">Browse store</a>
         </div>
       </div>
 
-      <!-- Clean Right Product Spotlight with Soft Grounded Contact Shadow -->
+      <!-- Clean Right Product Spotlight + Watermark Category Word + Soft Shadow -->
       <div class="hero-pure__stage">
+        <div class="hero-pure__watermark" id="heroWatermark" aria-hidden="true"><?= h($firstHero['watermark']) ?></div>
         <div class="hero-pure__media">
           <img
             id="heroStageImg"
@@ -157,18 +178,28 @@ require __DIR__ . '/includes/header.php';
       </div>
     </div>
 
-    <!-- Whisper-thin Minimal Auto-Progress Indicators -->
-    <div class="hero-pure__dots" role="tablist" aria-label="Showcase progress">
-      <?php foreach ($heroItems as $i => $item): ?>
-        <button
-          type="button"
-          class="hero-pure__dot <?= $i === 0 ? 'is-active' : '' ?>"
-          role="tab"
-          aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"
-          aria-label="<?= h($item['label']) ?>"
-          data-hero-index="<?= $i ?>"
-        ><span></span></button>
-      <?php endforeach; ?>
+    <!-- Compact Navigation Controls: Prev Arrow + Auto-Fill Dots + Next Arrow -->
+    <div class="hero-pure__nav">
+      <button type="button" class="hero-pure__arrow" id="heroPrev" aria-label="Previous product">
+        <?= icon_3d('arrow-left', 16) ?>
+      </button>
+
+      <div class="hero-pure__dots" role="tablist" aria-label="Showcase progress">
+        <?php foreach ($heroItems as $i => $item): ?>
+          <button
+            type="button"
+            class="hero-pure__dot <?= $i === 0 ? 'is-active' : '' ?>"
+            role="tab"
+            aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"
+            aria-label="<?= h($item['label']) ?>"
+            data-hero-index="<?= $i ?>"
+          ><span></span></button>
+        <?php endforeach; ?>
+      </div>
+
+      <button type="button" class="hero-pure__arrow" id="heroNext" aria-label="Next product">
+        <?= icon_3d('arrow-right', 16) ?>
+      </button>
     </div>
   </div>
 </section>

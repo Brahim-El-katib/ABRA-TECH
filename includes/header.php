@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= isset($pageTitle) ? h($pageTitle) . ' – ' . SITE_NAME : SITE_NAME . ' | ' . SITE_TAGLINE ?></title>
 <meta name="description" content="ABRA TECH – Laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories at the best price in Morocco.">
+<link rel="icon" type="image/svg+xml" href="<?= asset('img/logo/ABRA-TECH-logo.svg') ?>">
 <link rel="icon" href="<?= asset('img/logo/ABRA-TECH-icon.png') ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,9 +31,9 @@
 <header class="site-header">
   <div class="container navwrap">
     <nav class="navbar" id="navbar" aria-label="Main navigation">
-      <a class="brand" href="<?= home_url() ?>" aria-label="ABRA TECH Home">
+      <a class="brand" href="<?= home_url() ?>" aria-label="ABRATECH Home">
         <span class="brand__chip">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="6" y="6" width="12" height="12" rx="2.5" stroke="#140d04" stroke-width="2.1"/>
             <rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="#140d04"/>
             <path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5" stroke="#140d04" stroke-width="1.9" stroke-linecap="round"/>

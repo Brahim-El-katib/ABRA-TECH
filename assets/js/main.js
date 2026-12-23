@@ -88,11 +88,14 @@
     var isSwitching = false;
 
     var imgEl = document.getElementById('heroStageImg');
+    var watermarkEl = document.getElementById('heroWatermark');
     var eyebrowEl = document.getElementById('heroEyebrow');
     var title1El = document.getElementById('heroTitleMain');
     var title2El = document.getElementById('heroTitleAccent');
     var descEl = document.getElementById('heroDesc');
     var viewBtn = document.getElementById('heroViewBtn');
+    var prevBtn = document.getElementById('heroPrev');
+    var nextBtn = document.getElementById('heroNext');
     var fadeEls = showcase.querySelectorAll('.hero-pure__fade');
     var dots = showcase.querySelectorAll('.hero-pure__dot');
 
@@ -137,14 +140,17 @@
 
       if (!prefersReduced) {
         if (imgEl) imgEl.classList.add('is-out');
+        if (watermarkEl) watermarkEl.classList.add('is-out');
         fadeEls.forEach(function (el) { el.classList.add('is-out'); });
       }
 
       setTimeout(function () {
         activeIdx = nextIdx;
         showcase.style.setProperty('--hero-accent', item.accent || 'rgba(255, 138, 30, 0.24)');
+        showcase.style.setProperty('--hero-accent-lt', item.accentLt || 'rgba(100, 116, 139, 0.14)');
 
         if (eyebrowEl) eyebrowEl.textContent = item.label || '';
+        if (watermarkEl) watermarkEl.textContent = item.watermark || '';
         if (title1El) title1El.textContent = item.title || '';
         if (title2El) title2El.textContent = item.subtitle || '';
         if (descEl) descEl.textContent = item.desc || '';
@@ -162,6 +168,7 @@
             imgEl.classList.remove('is-in');
           }
         }
+        if (watermarkEl) watermarkEl.classList.remove('is-out');
         fadeEls.forEach(function (el) { el.classList.remove('is-out'); });
         setTimeout(function () { isSwitching = false; }, prefersReduced ? 10 : 420);
       }, prefersReduced ? 0 : 280);
@@ -175,6 +182,9 @@
         }, intervalMs);
       }
     }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { goToSlide(activeIdx - 1); startAutoLoop(); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { goToSlide(activeIdx + 1); startAutoLoop(); });
 
     dots.forEach(function (dot) {
       dot.addEventListener('click', function () {
