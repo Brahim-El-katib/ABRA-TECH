@@ -68,7 +68,7 @@ Every visual asset, hero composition, category banner, SVG brand mark, and micro
 ## Project Structure
 
 ```text
-ABRA-TECH-/
+ABRA-TECH/
 ├── index.php                  # Storefront home (hero, categories, flash sale, featured)
 ├── pages/
 │   ├── categorie.php          # Product catalog, search & category filtering
@@ -113,8 +113,8 @@ ABRA-TECH-/
 ### Run Locally
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Brahim-El-katib/ABRA-TECH-.git
-   cd ABRA-TECH-
+   git clone https://github.com/Brahim-El-katib/ABRA-TECH.git
+   cd ABRA-TECH
    ```
 2. Create your local bootstrap file `includes/db.php` (ignored by Git) to load `data/config.php`, `includes/functions.php`, and instantiate `SessionManager`, `Database`, `ProductManager`, and `CartManager`.
 3. Start the built-in PHP server:
