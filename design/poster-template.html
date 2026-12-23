@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ABRA TECH — Editorial Poster Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1000px; height: 700px; overflow: hidden; font-family: 'Plus Jakarta Sans', -apple-system, 'Segoe UI', sans-serif; }
+
+  .poster {
+    position: relative;
+    width: 1000px;
+    height: 700px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 44px 26px;
+  }
+
+  /* ---- Dark Obsidian Studio Theme (default — matches ABRA TECH dark & pops cleanly in light mode) ---- */
+  .poster--dark {
+    background:
+      radial-gradient(ellipse 64% 58% at 50% 50%, var(--accent-soft, rgba(255, 138, 30, 0.20)) 0%, transparent 72%),
+      radial-gradient(circle at 50% 100%, rgba(255, 138, 30, 0.08) 0%, transparent 55%),
+      linear-gradient(160deg, #131722 0%, #0b0e14 55%, #07090d 100%);
+    color: #f5f7fb;
+  }
+  /* ---- Warm Cream Editorial Theme (direct nod to realme BUDS T110) ---- */
+  .poster--cream {
+    background:
+      radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.92) 0%, transparent 58%),
+      radial-gradient(ellipse 70% 50% at 50% 100%, var(--accent-soft, rgba(255, 138, 30, 0.14)) 0%, transparent 70%),
+      linear-gradient(180deg, #faf7f2 0%, #f1ece2 100%);
+    color: #14171d;
+  }
+
+  /* Subtle top corner brand mark (ICON ONLY — no text clutter) */
+  .brand-chip {
+    position: absolute;
+    top: 26px;
+    left: 30px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(255, 138, 30, 0.35);
+    z-index: 5;
+  }
+  .cat-pill {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    z-index: 5;
+  }
+  .poster--dark .cat-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(245, 247, 251, 0.78);
+  }
+  .poster--cream .cat-pill {
+    background: #14171d;
+    color: #f8fafc;
+  }
+
+  /* Centered editorial header */
+  .head {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    max-width: 740px;
+    margin-top: 0;
+  }
+  .brand-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #ff8a1e;
+    margin-bottom: 6px;
+  }
+  .poster--cream .brand-name { color: #d96200; }
+  .title {
+    font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tagline-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .poster--dark .tagline-row { color: rgba(245, 247, 251, 0.56); }
+  .poster--cream .tagline-row { color: rgba(20, 23, 29, 0.56); }
+  .tagline-line {
+    width: 28px;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #ff8a1e);
+  }
+  .tagline-line--r { background: linear-gradient(90deg, #ff8a1e, transparent); }
+
+  /* Center Spotlight Stage with glowing halo ring */
+  .stage {
+    position: relative;
+    width: 100%;
+    height: 395px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
+  .halo-ring {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .poster--dark .halo-ring {
+    border: 1.5px solid rgba(255, 152, 48, 0.26);
+    box-shadow: 0 0 80px rgba(255, 138, 30, 0.16), inset 0 0 60px rgba(255, 138, 30, 0.08);
+    background: radial-gradient(circle, rgba(255, 138, 30, 0.07) 0%, transparent 66%);
+  }
+  .poster--cream .halo-ring {
+    border: 2px solid rgba(255, 255, 255, 0.96);
+    box-shadow: 0 22px 60px rgba(255, 138, 30, 0.14), inset 0 0 40px rgba(255, 255, 255, 0.8);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, transparent 68%);
+  }
+  .halo-ring--outer {
+    width: 470px;
+    height: 470px;
+    opacity: 0.45;
+  }
+  .poster--dark .halo-ring--outer { border: 1px dashed rgba(255, 255, 255, 0.10); box-shadow: none; background: none; }
+  .poster--cream .halo-ring--outer { border: 1px solid rgba(20, 23, 29, 0.06); box-shadow: none; background: none; }
+
+  .product-shadow {
+    position: absolute;
+    bottom: 24px;
+    width: 340px;
+    height: 28px;
+    border-radius: 50%;
+    filter: blur(18px);
+    pointer-events: none;
+  }
+  .poster--dark .product-shadow { background: rgba(0, 0, 0, 0.72); }
+  .poster--cream .product-shadow { background: rgba(20, 23, 29, 0.22); }
+
+  .product-img {
+    position: relative;
+    z-index: 3;
+    max-width: 720px;
+    max-height: 384px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.44));
+  }
+  .poster--cream .product-img {
+    filter: drop-shadow(0 24px 30px rgba(20, 23, 29, 0.22));
+  }
+
+  /* Optional studio photo mode (full DSLR photo framed cleanly without white/gray bars) */
+  .poster--photo .product-img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  /* Bottom 4-spec icon strip (no price, no discount clutter!) */
+  .specs {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    padding-top: 14px;
+  }
+  .poster--dark .specs { border-top: 1px solid rgba(255, 255, 255, 0.09); }
+  .poster--cream .specs { border-top: 1px solid rgba(20, 23, 29, 0.09); }
+
+  .spec-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 8px;
+    position: relative;
+  }
+  .spec-item + .spec-item::before {
+    content: '';
+    position: absolute;
+    left: -5px;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+  }
+  .poster--dark .spec-item + .spec-item::before { background: rgba(255, 255, 255, 0.10); }
+  .poster--cream .spec-item + .spec-item::before { background: rgba(20, 23, 29, 0.10); }
+
+  .spec-ic {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ff8a1e;
+  }
+  .poster--dark .spec-ic {
+    background: rgba(255, 138, 30, 0.12);
+    border: 1px solid rgba(255, 138, 30, 0.28);
+  }
+  .poster--cream .spec-ic {
+    background: rgba(255, 138, 30, 0.11);
+    border: 1px solid rgba(217, 98, 0, 0.24);
+    color: #d96200;
+  }
+  .spec-txt { min-width: 0; text-align: left; }
+  .spec-k {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    line-height: 1.2;
+  }
+  .spec-v {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.22;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+</style>
+</head>
+<body>
+  <div class="poster {{THEME_CLASS}}" style="--accent-soft: {{ACCENT_SOFT}};">
+    <img class="brand-chip" src="brand-icon.svg" alt="ABRA TECH">
+    <span class="cat-pill">{{CATEGORY_PILL}}</span>
+
+    <div class="head">
+      <div class="brand-name">{{BRAND}}</div>
+      <h1 class="title">{{TITLE}}</h1>
+      <div class="tagline-row">
+        <span class="tagline-line"></span>
+        <span>{{TAGLINE}}</span>
+        <span class="tagline-line tagline-line--r"></span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="halo-ring halo-ring--outer"></div>
+      <div class="halo-ring"></div>
+      <div class="product-shadow"></div>
+      <img class="product-img" src="{{IMAGE_SRC}}" alt="{{TITLE}}">
+    </div>
+
+    <div class="specs">
+      {{SPECS_HTML}}
+    </div>
+  </div>
+</body>
+</html>

@@ -53,7 +53,6 @@ require __DIR__ . '/../includes/header.php';
   <div class="container">
     <div class="product-detail">
       <div class="product-detail__media reveal is-visible">
-        <?php if (!empty($product['badge'])): ?><span class="badge"><?= h($product['badge']) ?></span><?php endif; ?>
         <?php if ($discount > 0): ?><span class="discount-tag">-<?= $discount ?>%</span><?php endif; ?>
         <img id="mainProductImage" src="<?= asset('img/products/' . $product['image']) ?>" alt="<?= h($product['name']) ?>">
       </div>
@@ -61,6 +60,7 @@ require __DIR__ . '/../includes/header.php';
       <div class="product-detail__info reveal is-visible">
         <div class="product-detail__meta">
           <span class="muted"><?= h($product['brand']) ?></span>
+          <?php if (!empty($product['badge'])): ?><span class="badge-inline"><?= h($product['badge']) ?></span><?php endif; ?>
           <span class="review-card__stars" style="margin:0;"><?= stars_3d(4.6, 16) ?></span>
           <span class="muted" style="font-size:12.5px;">(<?= 24 + ((int)$product['id'] * 3) % 60 ?> reviews)</span>
           <?php if ($product['stock'] > 3): ?><span class="stock-badge stock-badge--ok" data-i18n="in_stock">In stock</span>

@@ -7,13 +7,15 @@ $discount = discount_percent($p);
 ?>
 <article class="product-card reveal">
   <div class="product-card__media">
-    <?php if (!empty($p['badge'])): ?><span class="badge"><?= h($p['badge']) ?></span><?php endif; ?>
     <?php if ($discount > 0): ?><span class="discount-tag">-<?= $discount ?>%</span><?php endif; ?>
     <a href="<?= product_url($p) ?>" aria-label="<?= h($p['name']) ?>">
       <img src="<?= asset('img/products/' . $p['image']) ?>" alt="<?= h($p['name']) ?>" loading="lazy" decoding="async">
     </a>
   </div>
-  <div class="product-card__brand"><?= h($p['brand']) ?></div>
+  <div class="product-card__meta-row">
+    <span class="product-card__brand"><?= h($p['brand']) ?></span>
+    <?php if (!empty($p['badge'])): ?><span class="badge-inline"><?= h($p['badge']) ?></span><?php endif; ?>
+  </div>
   <h3 class="product-card__title"><a href="<?= product_url($p) ?>"><?= h($p['name']) ?></a></h3>
   <div class="product-card__price">
     <span class="price-now"><?= money($p['sale_price']) ?></span>

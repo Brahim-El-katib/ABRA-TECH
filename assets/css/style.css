@@ -2972,6 +2972,32 @@ button { font-family: inherit; cursor: pointer; }
   .hero__stat span { font-size: 10px; }
 }
 
+/* ---------- Clean Inline Product Badge (never overlaps poster chip or title) ---------- */
+.product-card__meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 18px;
+}
+.badge-inline {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--orange-soft);
+  color: var(--orange);
+  border: 1px solid rgba(255, 138, 30, 0.28);
+  white-space: nowrap;
+}
+[data-theme="light"] .badge-inline {
+  color: #b85500;
+  background: rgba(223, 109, 0, 0.10);
+  border-color: rgba(223, 109, 0, 0.24);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deal-card::after, .product-card::after { display: none; }
   .page-head, [data-tab-panel].is-tab-active { animation: none !important; }

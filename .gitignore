@@ -2,3 +2,5 @@ includes/db.php
 data/commandes.csv
 data/messages.txt
 data/newsletter.txt
+design/source-cutouts/
+design/_tmp_render/
