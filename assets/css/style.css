@@ -2287,26 +2287,33 @@ button { font-family: inherit; cursor: pointer; }
   filter: blur(0) drop-shadow(0 18px 24px rgba(0, 0, 0, 0.44));
 }
 
-/* Hover: enters gracefully with slight blur + completes 2 smooth turns (720deg) then settles cleanly */
-@keyframes catSpin2Turns3D {
-  0%   { transform: perspective(820px) translateX(12px) rotateY(0deg) scale(1.02); filter: blur(1.8px) drop-shadow(0 16px 22px rgba(0, 0, 0, 0.46)); }
-  18%  { transform: perspective(820px) translateX(-4px) rotateY(180deg) scale(1.09); filter: blur(0.6px) drop-shadow(0 24px 32px rgba(0, 0, 0, 0.56)); }
-  48%  { transform: perspective(820px) translateX(0) rotateY(360deg) scale(1.10); filter: blur(0) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.58)); }
-  78%  { transform: perspective(820px) translateX(0) rotateY(720deg) scale(1.08); filter: blur(0) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.52)); }
-  100% { transform: perspective(820px) translateX(0) rotateY(720deg) translateY(-4px) scale(1.07); filter: blur(0) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.50)); }
+/* Hover: glides in from the right with subtle blur, spins cleanly (1 turn; Watch = 2 turns), settles sharply in place */
+@keyframes catEnterSpin1 {
+  0%   { transform: perspective(820px) translateX(48px) rotateY(0deg) scale(0.92); filter: blur(6px) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.36)); opacity: 0.35; }
+  35%  { transform: perspective(820px) translateX(6px) rotateY(180deg) scale(1.06); filter: blur(2px) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.50)); opacity: 1; }
+  78%  { transform: perspective(820px) translateX(-2px) rotateY(360deg) scale(1.07); filter: blur(0.6px) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.54)); opacity: 1; }
+  100% { transform: perspective(820px) translateX(0) rotateY(360deg) scale(1.04); filter: blur(0) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48)); opacity: 1; }
 }
-@keyframes catSpin2TurnsTilt {
-  0%   { transform: perspective(820px) translateX(12px) rotateZ(0deg) scale(1.02); filter: blur(1.8px) drop-shadow(0 16px 22px rgba(0, 0, 0, 0.46)); }
-  30%  { transform: perspective(820px) translateX(-4px) rotateZ(360deg) scale(1.09); filter: blur(0.5px) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.55)); }
-  76%  { transform: perspective(820px) translateX(0) rotateZ(720deg) scale(1.08); filter: blur(0) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.50)); }
-  100% { transform: perspective(820px) translateX(0) rotateZ(720deg) translateY(-4px) scale(1.07); filter: blur(0) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.50)); }
+@keyframes catEnterSpin1Tilt {
+  0%   { transform: perspective(820px) translateX(48px) rotateZ(0deg) scale(0.92); filter: blur(6px) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.36)); opacity: 0.35; }
+  45%  { transform: perspective(820px) translateX(2px) rotateZ(200deg) scale(1.07); filter: blur(1.5px) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.50)); opacity: 1; }
+  82%  { transform: perspective(820px) translateX(0) rotateZ(360deg) scale(1.06); filter: blur(0.4px) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.52)); opacity: 1; }
+  100% { transform: perspective(820px) translateX(0) rotateZ(360deg) scale(1.04); filter: blur(0) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48)); opacity: 1; }
+}
+@keyframes catEnterSpin2Watch {
+  0%   { transform: perspective(820px) translateX(48px) rotateZ(0deg) scale(0.90); filter: blur(6px) drop-shadow(0 14px 18px rgba(0, 0, 0, 0.36)); opacity: 0.35; }
+  40%  { transform: perspective(820px) translateX(4px) rotateZ(360deg) scale(1.08); filter: blur(1.5px) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.52)); opacity: 1; }
+  80%  { transform: perspective(820px) translateX(-1px) rotateZ(720deg) scale(1.07); filter: blur(0.5px) drop-shadow(0 22px 28px rgba(0, 0, 0, 0.52)); opacity: 1; }
+  100% { transform: perspective(820px) translateX(0) rotateZ(720deg) scale(1.04); filter: blur(0) drop-shadow(0 20px 26px rgba(0, 0, 0, 0.48)); opacity: 1; }
 }
 .cat-banner:hover .cat-banner__img {
-  animation: catSpin2Turns3D 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: catEnterSpin1 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-.cat-banner--smart-watches:hover .cat-banner__img,
 .cat-banner--accessories:hover .cat-banner__img {
-  animation: catSpin2TurnsTilt 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: catEnterSpin1Tilt 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cat-banner--smart-watches:hover .cat-banner__img {
+  animation: catEnterSpin2Watch 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* ---------- About Watermark: Infinite Smooth Slow Rotation on Hover ---------- */

@@ -90,6 +90,12 @@ $socialLinksHtml = '
   </div>
 </footer>
 
+<?php if ($isHomePage): ?>
+<a class="whatsapp-float" href="https://wa.me/<?= h(WHATSAPP_NUMBER) ?>" target="_blank" rel="noopener" aria-label="Chat with ABRA TECH on WhatsApp">
+  <?= icon_3d('whatsapp', 54) ?>
+</a>
+<?php endif; ?>
+
 <script src="<?= asset('js/i18n.js') ?>" defer></script>
 <script src="<?= asset('js/main.js') ?>" defer></script>
 </body>
