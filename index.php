@@ -339,7 +339,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- Newsletter CTA -->
+<!-- Newsletter CTA + Prominent Social Hub (Home Page Only) -->
 <section class="section">
   <div class="container">
     <div class="newsletter-cta reveal">
@@ -350,6 +350,28 @@ require __DIR__ . '/includes/header.php';
         <input type="email" name="email" data-i18n-placeholder="newsletter_placeholder" placeholder="Your email" required>
         <button type="submit" class="btn btn--primary" data-i18n="newsletter_cta">Subscribe</button>
       </form>
+
+      <div class="home-socials">
+        <span class="home-socials__label" data-i18n="connect_label">Connect with ABRATECH</span>
+        <div class="home-socials__row" aria-label="Social links">
+          <a class="social-card social-card--ig" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="social-card social-card--fb" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.5 9H17V5.5h-2.8C11.4 5.5 10 7.1 10 9.6V12H7.5v3.5H10V21h3.6v-5.5h2.9l.5-3.5h-3.4V9.8c0-.5.3-.8.9-.8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>Facebook</span>
+          </a>
+          <a class="social-card social-card--mail" href="mailto:<?= h(CONTACT_EMAIL) ?>" aria-label="Email">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Email</span>
+          </a>
+          <a class="social-card social-card--in" href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3.5" stroke="currentColor" stroke-width="1.9"/><path d="M8 10.5V16.5M8 7.6v.01M12 16.5v-3.4a2.2 2.2 0 0 1 4.4 0v3.4M12 10.5v6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>

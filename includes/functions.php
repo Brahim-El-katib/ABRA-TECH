@@ -75,14 +75,14 @@ function old(string $key, string $default = ''): string
 function category_display_data(): array
 {
     return [
-        'laptops'         => ['label' => 'Laptops',         'desc' => 'Office, gaming & creative work',  'img' => 'showcase-laptop.webp?v=3',   'c1' => '#1e222b', 'c2' => '#0e1015', 'glow' => 'rgba(255,148,56,0.34)'],
-        'monitors'        => ['label' => 'Monitors',        'desc' => 'Full HD, 2K & curved displays',   'img' => 'showcase-monitor.webp?v=3',  'c1' => '#261816', 'c2' => '#100c0d', 'glow' => 'rgba(255,112,56,0.34)'],
-        'smart-tvs'       => ['label' => 'Smart TVs',       'desc' => '4K QLED & OLED cinema',           'img' => 'showcase-tv.webp?v=3',       'c1' => '#11222b', 'c2' => '#0b1015', 'glow' => 'rgba(56,189,208,0.32)'],
-        'desktop-pcs'     => ['label' => 'Desktop PCs',     'desc' => 'RTX towers, mini PC & studio',    'img' => 'showcase-pc.webp?v=3',       'c1' => '#241715', 'c2' => '#0d0c10', 'glow' => 'rgba(255,120,40,0.34)'],
-        'smart-watches'   => ['label' => 'Smart Watches',   'desc' => 'Sport, health & titanium',        'img' => 'showcase-watch.webp?v=3',    'c1' => '#271c12', 'c2' => '#0f0c0b', 'glow' => 'rgba(255,160,52,0.34)'],
-        'gaming-consoles' => ['label' => 'Gaming Consoles', 'desc' => 'PS4 & PlayStation 5 Slim',        'img' => 'showcase-ps5.webp?v=3',      'c1' => '#141a29', 'c2' => '#0b0d14', 'glow' => 'rgba(72,130,255,0.34)'],
-        'accessories'     => ['label' => 'Accessories',     'desc' => 'Keyboards, headsets & gear',      'img' => 'showcase-keyboard.webp?v=4', 'c1' => '#14231e', 'c2' => '#0b100e', 'glow' => 'rgba(52,211,153,0.30)'],
-        'gaming-chairs'   => ['label' => 'Gaming Chairs',   'desc' => 'Ergonomic all-day comfort',       'img' => 'showcase-chair.webp?v=3',    'c1' => '#231b14', 'c2' => '#0d0c0d', 'glow' => 'rgba(255,138,30,0.32)'],
+        'laptops'         => ['label' => 'Laptops',         'desc' => 'Office, gaming & creative work', 'img' => 'showcase-laptop.webp?v=3',   'c1' => '#ff8a1e', 'c2' => '#c95f00', 'glow' => 'rgba(255,184,92,0.38)'],
+        'monitors'        => ['label' => 'Monitors',        'desc' => 'Full HD, 2K & curved displays',  'img' => 'showcase-monitor.webp?v=3',  'c1' => '#ff5a3c', 'c2' => '#a5231a', 'glow' => 'rgba(255,128,96,0.38)'],
+        'smart-tvs'       => ['label' => 'Smart TVs',       'desc' => '4K QLED & OLED cinema',          'img' => 'showcase-tv.webp?v=3',       'c1' => '#f5b82e', 'c2' => '#b86800', 'glow' => 'rgba(255,220,120,0.36)'],
+        'desktop-pcs'     => ['label' => 'Desktop PCs',     'desc' => 'RTX towers, mini PC & studio',   'img' => 'showcase-pc.webp?v=3',       'c1' => '#ff6161', 'c2' => '#8f1f1f', 'glow' => 'rgba(255,130,130,0.35)'],
+        'smart-watches'   => ['label' => 'Smart Watches',   'desc' => 'Sport, health & titanium',       'img' => 'showcase-watch.webp?v=3',    'c1' => '#ffb066', 'c2' => '#7a3c00', 'glow' => 'rgba(255,204,140,0.36)'],
+        'gaming-consoles' => ['label' => 'Gaming Consoles', 'desc' => 'PS4 & PlayStation 5 Slim',       'img' => 'showcase-ps5.webp?v=3',      'c1' => '#3a3f52', 'c2' => '#0b0c12', 'glow' => 'rgba(96,144,255,0.38)'],
+        'accessories'     => ['label' => 'Accessories',     'desc' => 'Keyboards, headsets & gear',     'img' => 'showcase-keyboard.webp?v=4', 'c1' => '#3ecf8e', 'c2' => '#0e6b45', 'glow' => 'rgba(110,231,183,0.36)'],
+        'gaming-chairs'   => ['label' => 'Gaming Chairs',   'desc' => 'Ergonomic all-day comfort',      'img' => 'showcase-chair.webp?v=3',    'c1' => '#ff8a1e', 'c2' => '#7a1a1a', 'glow' => 'rgba(255,160,80,0.36)'],
     ];
 }
 
