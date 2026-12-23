@@ -27,61 +27,6 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<?php if (($activePage ?? '') === 'home'): ?>
-<!-- Cinematic Intro Overlay (ARGUS-inspired, plays once per session via sessionStorage) -->
-<div class="intro-overlay" id="introOverlay" role="dialog" aria-modal="true" aria-label="ABRA TECH intro">
-  <button type="button" class="intro-skip" id="introSkip" data-i18n="intro_skip">Skip</button>
-  <div class="intro-stage">
-    <div class="intro-eclipse">
-      <div class="intro-eclipse__glow"></div>
-      <div class="intro-eclipse__ring"></div>
-      <div class="intro-eclipse__ring intro-eclipse__ring--outer"></div>
-      <div class="intro-eclipse__core">
-        <svg class="intro-eclipse__chip" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="introChipGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#FFE1A0"/>
-              <stop offset="0.5" stop-color="#FF8A1E"/>
-              <stop offset="1" stop-color="#C95200"/>
-            </linearGradient>
-          </defs>
-          <rect x="16" y="16" width="32" height="32" rx="6" stroke="url(#introChipGrad)" stroke-width="3.2"/>
-          <rect x="25" y="25" width="14" height="14" rx="2.5" fill="url(#introChipGrad)"/>
-          <path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8" stroke="url(#introChipGrad)" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-    <div class="intro-wordmark" aria-label="ABRA TECH">
-      <span class="ch" style="--i:0">A</span>
-      <span class="ch" style="--i:1">B</span>
-      <span class="ch" style="--i:2">R</span>
-      <span class="ch" style="--i:3">A</span>
-      <span class="gap" aria-hidden="true"></span>
-      <span class="ch ch--accent" style="--i:4">T</span>
-      <span class="ch ch--accent" style="--i:5">E</span>
-      <span class="ch ch--accent" style="--i:6">C</span>
-      <span class="ch ch--accent" style="--i:7">H</span>
-    </div>
-    <div class="intro-subtitle" data-i18n="intro_subtitle">The Future of Technology</div>
-    <div class="intro-bar" aria-hidden="true"><span></span></div>
-  </div>
-</div>
-<script>
-  (function () {
-    try {
-      var seen = sessionStorage.getItem('abratech-intro-seen') === '1';
-      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (seen || reduced) {
-        var el = document.getElementById('introOverlay');
-        if (el) el.remove();
-      } else {
-        document.body.classList.add('intro-locked');
-      }
-    } catch (e) {}
-  })();
-</script>
-<?php endif; ?>
-
 <div class="top-strip">
   <div class="container footer-strip__inner">
     <span class="footer-strip__msg"><?= icon_3d('truck', 18) ?> <span data-i18n="footer_strip_msg">Fast delivery all over Morocco &middot; Cash on delivery available</span></span>
