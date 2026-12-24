@@ -1,6 +1,22 @@
+# Local bootstrap & environment config
 includes/db.php
+.env
+.env.*
+*.local
+
+# Runtime customer / form data (do NOT commit personal info)
 data/commandes.csv
 data/messages.txt
 data/newsletter.txt
+
+# Design generator working cache (keep final WebP posters tracked)
 design/source-cutouts/
 design/_tmp_render/
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
