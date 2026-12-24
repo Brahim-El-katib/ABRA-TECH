@@ -2304,7 +2304,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 .social-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.30); }
 .social-card--ig:hover { border-color: #e1306c; color: #e1306c; background: rgba(225, 48, 108, 0.10); }
-.social-card--fb:hover { border-color: #1877f2; color: #4e9aff; background: rgba(24, 119, 242, 0.10); }
+.social-card--gh:hover { border-color: rgba(240, 246, 252, 0.55); color: #f0f6fc; background: rgba(110, 118, 129, 0.16); }
+[data-theme="light"] .social-card--gh:hover { border-color: #24292f; color: #24292f; background: rgba(36, 41, 47, 0.08); }
 .social-card--mail:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-soft); }
 .social-card--in:hover { border-color: #0a66c2; color: #38a0ff; background: rgba(10, 102, 194, 0.12); }
 
@@ -2341,7 +2342,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 .social-pill:hover { transform: translateY(-2px); }
 .social-pill--ig:hover { border-color: #e1306c; color: #e1306c; background: rgba(225, 48, 108, 0.10); }
-.social-pill--fb:hover { border-color: #1877f2; color: #4e9aff; background: rgba(24, 119, 242, 0.10); }
+.social-pill--gh:hover { border-color: rgba(240, 246, 252, 0.55); color: #f0f6fc; background: rgba(110, 118, 129, 0.16); }
+[data-theme="light"] .social-pill--gh:hover { border-color: #24292f; color: #24292f; background: rgba(36, 41, 47, 0.08); }
 .social-pill--mail:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-soft); }
 .social-pill--in:hover { border-color: #0a66c2; color: #38a0ff; background: rgba(10, 102, 194, 0.12); }
 
