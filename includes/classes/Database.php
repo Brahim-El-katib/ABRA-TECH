@@ -126,47 +126,67 @@ class Database
             return;
         }
         $path = $this->dataDir . '/' . $filename;
+        // Strip HTML, line breaks, and ASCII control characters to prevent log injection
         $cleanLine = strip_tags($line);
+        $cleanLine = preg_replace('/[\r\n\x00-\x1F\x7F]+/', ' ', $cleanLine) ?? '';
+        $cleanLine = mb_substr(trim($cleanLine), 0, 1500);
+        if ($cleanLine === '') {
+            return;
+        }
         file_put_contents($path, $cleanLine . PHP_EOL, FILE_APPEND | LOCK_EX);
     }
 
     /**
-     * Persist an order safely to data/commandes.csv with CSV formula escaping.
+     * Persist an order safely to data/commandes.csv with file locking and
+     * strict CSV formula escaping.
      *
      * @param array<string, mixed> $order
      */
     public function saveOrder(array $order): void
     {
         $path = $this->dataDir . '/commandes.csv';
-        $isNew = !is_file($path);
-        $fh = fopen($path, 'a');
+        $fh = fopen($path, 'c+');
         if ($fh === false) {
             return;
         }
+        if (!flock($fh, LOCK_EX)) {
+            fclose($fh);
+            return;
+        }
+
+        $stat = fstat($fh);
+        $isNew = ($stat === false || ($stat['size'] ?? 0) === 0);
+        fseek($fh, 0, SEEK_END);
+
         if ($isNew) {
             fputcsv($fh, ['order_id', 'date', 'nom', 'telephone', 'ville', 'adresse', 'paiement', 'articles', 'total', 'notes']);
         }
 
-        $sanitizeCsv = static function ($value): string {
+        $sanitizeCsv = static function ($value, int $maxLen = 500): string {
             $value = strip_tags((string)$value);
-            if (preg_match('/^[=\-+@]/', $value)) {
+            $value = preg_replace('/[\r\n\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/', ' ', $value) ?? '';
+            $value = mb_substr(trim($value), 0, $maxLen);
+            // Defend against Excel / Sheets formula injection (including tab-prefixed formulas)
+            if (preg_match('/^[=\-+@\t\r]/', $value)) {
                 return "'" . $value;
             }
             return $value;
         };
 
         fputcsv($fh, [
-            $sanitizeCsv($order['id']),
-            $sanitizeCsv($order['date']),
-            $sanitizeCsv($order['nom']),
-            $sanitizeCsv($order['telephone']),
-            $sanitizeCsv($order['ville']),
-            $sanitizeCsv($order['adresse']),
-            $sanitizeCsv($order['paiement']),
-            $sanitizeCsv($order['articles']),
-            $sanitizeCsv($order['total']),
-            $sanitizeCsv($order['notes'] ?? ''),
+            $sanitizeCsv($order['id'], 40),
+            $sanitizeCsv($order['date'], 30),
+            $sanitizeCsv($order['nom'], 120),
+            $sanitizeCsv($order['telephone'], 30),
+            $sanitizeCsv($order['ville'], 80),
+            $sanitizeCsv($order['adresse'], 320),
+            $sanitizeCsv($order['paiement'], 60),
+            $sanitizeCsv($order['articles'], 1000),
+            $sanitizeCsv($order['total'], 30),
+            $sanitizeCsv($order['notes'] ?? '', 300),
         ]);
+        fflush($fh);
+        flock($fh, LOCK_UN);
         fclose($fh);
     }
 }

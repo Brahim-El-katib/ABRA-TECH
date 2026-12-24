@@ -78,6 +78,7 @@ require __DIR__ . '/../includes/header.php';
         <?php if (!empty($product['use'])): ?><p class="muted">Use case: <?= h($product['use']) ?></p><?php endif; ?>
 
         <form method="post" action="<?= page_url('panier.php') ?>" class="product-detail__addform">
+          <?= csrf_field() ?>
           <input type="hidden" name="action" value="add">
           <input type="hidden" name="product_id" value="<?= (int)$product['id'] ?>">
           <input type="hidden" name="redirect" value="<?= h(product_url($product)) ?>">

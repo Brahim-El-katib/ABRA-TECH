@@ -23,6 +23,7 @@ $discount = discount_percent($p);
   </div>
   <div class="product-card__actions">
     <form action="<?= page_url('panier.php') ?>" method="post">
+      <?= csrf_field() ?>
       <input type="hidden" name="action" value="add">
       <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
       <input type="hidden" name="redirect" value="<?= h($_SERVER['REQUEST_URI'] ?? '') ?>">

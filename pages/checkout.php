@@ -16,25 +16,35 @@ $paiement = 'Cash on delivery';
 $waLink = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $nom = strip_tags(trim($_POST['nom'] ?? ''));
-    $tel = strip_tags(trim($_POST['telephone'] ?? ''));
-    $ville = strip_tags(trim($_POST['ville'] ?? ''));
-    $adresse = strip_tags(trim($_POST['adresse'] ?? ''));
-    $code_postal = strip_tags(trim($_POST['code_postal'] ?? ''));
-    $notes = strip_tags(trim($_POST['notes'] ?? ''));
+    if (!$session->verifyCsrf($_POST['_csrf'] ?? null)) {
+        $errors[] = 'Your session expired. Please refresh and submit again.';
+    } elseif (is_honeypot_tripped()) {
+        $errors[] = 'Unable to process this request.';
+    } elseif (!$session->checkRateLimit('checkout', 5, 600)) {
+        $errors[] = 'Too many orders submitted recently. Please wait a few minutes.';
+    }
+
+    $nom = str_limit(strip_tags((string)($_POST['nom'] ?? '')), 120);
+    $tel = str_limit(strip_tags((string)($_POST['telephone'] ?? '')), 25);
+    $ville = str_limit(strip_tags((string)($_POST['ville'] ?? '')), 80);
+    $adresse = str_limit(strip_tags((string)($_POST['adresse'] ?? '')), 240);
+    $code_postal = str_limit(strip_tags((string)($_POST['code_postal'] ?? '')), 20);
+    $notes = str_limit(strip_tags((string)($_POST['notes'] ?? '')), 300);
 
     $pays = in_array($_POST['pays'] ?? '', $validCountries, true) ? $_POST['pays'] : 'Maroc';
     $paiement = in_array($_POST['paiement'] ?? '', $validPayments, true) ? $_POST['paiement'] : 'Cash on delivery';
 
-    if ($nom === '') $errors[] = 'Please enter your full name.';
-    if ($tel === '') $errors[] = 'Please enter your phone number.';
-    elseif (!preg_match('/^[0-9+\s\-()]{9,20}$/', $tel) || !preg_match('/\d{7,}/', $tel)) $errors[] = 'Please enter a valid phone number.';
-    if ($ville === '') $errors[] = 'Please enter your city.';
-    if ($adresse === '') $errors[] = 'Please enter your delivery address.';
-    if (!$items) $errors[] = 'Your cart is empty — add products before completing your order.';
+    if (!$errors) {
+        if ($nom === '') $errors[] = 'Please enter your full name.';
+        if ($tel === '') $errors[] = 'Please enter your phone number.';
+        elseif (!preg_match('/^[0-9+\s\-()]{9,20}$/', $tel) || !preg_match('/\d{7,}/', $tel)) $errors[] = 'Please enter a valid phone number.';
+        if ($ville === '') $errors[] = 'Please enter your city.';
+        if ($adresse === '') $errors[] = 'Please enter your delivery address.';
+        if (!$items) $errors[] = 'Your cart is empty — add products before completing your order.';
+    }
 
     if (!$errors) {
-        $orderId = 'AT-' . date('ymd') . '-' . strtoupper(substr(uniqid(), -5));
+        $orderId = 'AT-' . date('ymd') . '-' . strtoupper(bin2hex(random_bytes(3)));
         $articlesSummary = implode(' | ', array_map(function ($it) {
             return $it['product']['name'] . ' x' . $it['qty'];
         }, $items));
@@ -129,6 +139,8 @@ require __DIR__ . '/../includes/header.php';
       <?php else: ?>
       <div class="ck-layout">
         <form method="post" action="<?= page_url('checkout.php') ?>" class="form-card ck-form reveal is-visible" novalidate>
+          <?= csrf_field() ?>
+          <?= honeypot_field() ?>
           <!-- Step 01: Delivery -->
           <div class="ck-block">
             <div class="ck-step">

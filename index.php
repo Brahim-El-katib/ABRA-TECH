@@ -354,7 +354,9 @@ require __DIR__ . '/includes/header.php';
       <h2 data-i18n="newsletter_title">Be the first to know about our offers</h2>
       <p class="muted" data-i18n="newsletter_lead">Subscribe to get new arrivals and exclusive promos.</p>
       <form action="<?= page_url('newsletter.php') ?>" method="post">
-        <input type="email" name="email" data-i18n-placeholder="newsletter_placeholder" placeholder="Your email" required>
+        <?= csrf_field() ?>
+        <?= honeypot_field() ?>
+        <input type="email" name="email" maxlength="180" data-i18n-placeholder="newsletter_placeholder" placeholder="Your email" required>
         <button type="submit" class="btn btn--primary" data-i18n="newsletter_cta">Subscribe</button>
       </form>
 

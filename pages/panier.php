@@ -5,6 +5,12 @@ $activePage = 'products';
 $pageTitle = 'Cart';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!$session->verifyCsrf($_POST['_csrf'] ?? null)) {
+        $session->flash('error', 'Your session expired. Please try again.');
+        header('Location: ' . page_url('panier.php'));
+        exit;
+    }
+
     $action = $_POST['action'] ?? '';
     $productId = (int)($_POST['product_id'] ?? 0);
     $qty = (int)($_POST['qty'] ?? 1);
@@ -19,8 +25,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cartManager->clear();
     }
 
-    $redirect = trim((string)($_POST['redirect'] ?? ''));
-    $isSafeRedirect = $redirect !== '' && str_starts_with($redirect, 'http') === false && (str_contains($redirect, 'produit.php') || str_contains($redirect, 'panier.php'));
+    $redirect = safe_local_redirect((string)($_POST['redirect'] ?? ''), '');
+    $isSafeRedirect = $redirect !== '' && (str_contains($redirect, 'produit.php') || str_contains($redirect, 'panier.php') || str_contains($redirect, 'categorie.php') || str_contains($redirect, 'deals.php') || str_contains($redirect, 'index.php'));
     header('Location: ' . ($isSafeRedirect ? $redirect : page_url('panier.php')));
     exit;
 }
@@ -61,6 +67,7 @@ require __DIR__ . '/../includes/header.php';
                 </div>
               </a>
               <form method="post" action="<?= page_url('panier.php') ?>" class="cart-line__qty">
+                <?= csrf_field() ?>
                 <input type="hidden" name="action" value="update">
                 <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
                 <div class="qty-box" data-qty>
@@ -75,6 +82,7 @@ require __DIR__ . '/../includes/header.php';
                 <?php if ($discount > 0): ?><span class="price-old"><?= money($p['price'] * $item['qty']) ?></span><?php endif; ?>
               </div>
               <form method="post" action="<?= page_url('panier.php') ?>">
+                <?= csrf_field() ?>
                 <input type="hidden" name="action" value="remove">
                 <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
                 <button type="submit" class="cart-line__remove" aria-label="Remove" data-i18n-title="cart_remove">&times;</button>
@@ -82,6 +90,7 @@ require __DIR__ . '/../includes/header.php';
             </div>
           <?php endforeach; ?>
           <form method="post" action="<?= page_url('panier.php') ?>" style="margin-top:14px;">
+            <?= csrf_field() ?>
             <input type="hidden" name="action" value="clear">
             <button type="submit" class="btn btn--ghost btn--sm" data-i18n="cart_clear">Clear cart</button>
           </form>

@@ -5,6 +5,89 @@
  * pages/).
  */
 
+/**
+ * Apply hardened HTTP security headers & safe production error handling
+ * automatically on every page load (works on Apache, Nginx, and PHP dev server).
+ */
+function abratech_apply_security_headers(): void
+{
+    $host = strtolower((string)($_SERVER['HTTP_HOST'] ?? ''));
+    $isLocal = ($host === '' || str_starts_with($host, 'localhost') || str_starts_with($host, '127.0.0.1') || str_starts_with($host, '[::1]'));
+    if (!$isLocal) {
+        @ini_set('display_errors', '0');
+        @ini_set('log_errors', '1');
+    }
+
+    if (headers_sent()) {
+        return;
+    }
+
+    if (function_exists('header_remove')) {
+        @header_remove('X-Powered-By');
+    }
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+    header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'");
+}
+
+abratech_apply_security_headers();
+
+/**
+ * Emit a hidden CSRF token field for POST forms.
+ */
+function csrf_field(): string
+{
+    global $session;
+    $token = ($session instanceof SessionManager) ? $session->csrfToken() : '';
+    return '<input type="hidden" name="_csrf" value="' . h($token) . '">';
+}
+
+/**
+ * Emit an invisible anti-bot honeypot field (never filled by real users).
+ */
+function honeypot_field(): string
+{
+    return '<div class="hp-field" aria-hidden="true"><label>Website<input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label></div>';
+}
+
+/**
+ * Check whether an automated bot filled the hidden honeypot input.
+ */
+function is_honeypot_tripped(): bool
+{
+    return trim((string)($_POST['website'] ?? '')) !== '';
+}
+
+/**
+ * Verify that a redirect target is strictly a safe local relative path
+ * (blocks absolute URLs, protocol-relative //evil.com, backslashes, and CRLF).
+ */
+function safe_local_redirect(string $candidate, string $fallback): string
+{
+    $candidate = trim($candidate);
+    if (
+        $candidate === ''
+        || preg_match('/[\r\n\x00]/', $candidate)
+        || str_contains($candidate, '\\')
+        || str_starts_with($candidate, '//')
+        || preg_match('#^[a-zA-Z][a-zA-Z0-9+.\-]*:#', $candidate)
+    ) {
+        return $fallback;
+    }
+    return $candidate;
+}
+
+/**
+ * Trim and cap a plain-text string length safely (UTF-8 aware).
+ */
+function str_limit(string $value, int $maxLength): string
+{
+    $value = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/', '', trim($value)) ?? '';
+    return mb_substr($value, 0, $maxLength);
+}
+
 function asset(string $path): string
 {
     return BASE . 'assets/' . ltrim($path, '/');
