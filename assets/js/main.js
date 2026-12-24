@@ -398,4 +398,33 @@
       if (form) form.submit();
     });
   });
+
+  /* 11. Slide-Out Filter Drawer (Desktop right panel / Mobile bottom sheet) */
+  var filterOpenBtn = document.getElementById('filterDrawerOpen');
+  var filterDrawer = document.getElementById('filterDrawer');
+  var filterBackdrop = document.getElementById('filterBackdrop');
+  var filterCloseBtn = document.getElementById('filterDrawerClose');
+  if (filterOpenBtn && filterDrawer && filterBackdrop) {
+    var setDrawerOpen = function (open) {
+      filterDrawer.classList.toggle('is-open', open);
+      filterBackdrop.classList.toggle('is-open', open);
+      filterDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      filterBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+      filterOpenBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      document.documentElement.classList.toggle('drawer-open', open);
+    };
+    filterOpenBtn.addEventListener('click', function () { setDrawerOpen(true); });
+    if (filterCloseBtn) filterCloseBtn.addEventListener('click', function () { setDrawerOpen(false); });
+    filterBackdrop.addEventListener('click', function () { setDrawerOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && filterDrawer.classList.contains('is-open')) setDrawerOpen(false);
+    });
+    // Live active pill visual toggle on brand checkboxes
+    filterDrawer.querySelectorAll('.fd-brand input[type="checkbox"]').forEach(function (cb) {
+      cb.addEventListener('change', function () {
+        var pill = cb.closest('.fd-brand');
+        if (pill) pill.classList.toggle('is-checked', cb.checked);
+      });
+    });
+  }
 })();

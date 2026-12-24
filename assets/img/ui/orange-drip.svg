@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 96" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="melt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb84d"/>
+      <stop offset="32%" stop-color="#ff7e0f"/>
+      <stop offset="76%" stop-color="#df5300"/>
+      <stop offset="100%" stop-color="#9e3300"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff4d6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#fff4d6" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#fff4d6" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#fff4d6" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#fff4d6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Subtle glossy organic molten orange drip silhouette -->
+  <path fill="url(#melt)" d="M0,0 L600,0 L600,23 C584,23 578,34 574,56 C572,66 560,66 558,54 C554,32 544,24 522,28 C504,31 498,42 494,48 C489,55 478,54 475,44 C470,28 456,20 434,26 C418,30 412,48 408,74 C406,86 392,86 390,72 C386,44 378,24 352,24 C328,24 322,36 318,44 C313,52 302,51 299,40 C295,24 278,22 258,28 C240,34 234,54 230,82 C228,94 214,94 212,80 C208,52 200,28 176,26 C158,24 152,40 148,50 C143,60 132,58 129,46 C124,28 108,22 86,28 C68,33 62,46 58,64 C56,74 44,74 42,62 C38,40 30,23 0,23 Z"/>
+  <!-- Liquid specular rim highlights for realistic glossy depth -->
+  <path fill="none" stroke="url(#gloss)" stroke-width="2.2" stroke-linecap="round" d="M22,12 C56,14 82,10 118,12 M162,15 C194,12 222,16 254,13 M300,12 C338,16 370,12 406,15 M456,12 C494,16 530,11 572,14"/>
+  <!-- Glossy vertical droplet glints -->
+  <ellipse cx="49.5" cy="52" rx="2.4" ry="8" fill="#fff3cf" opacity="0.58"/>
+  <ellipse cx="138.5" cy="39" rx="2.2" ry="6.5" fill="#fff3cf" opacity="0.52"/>
+  <ellipse cx="220.5" cy="64" rx="2.8" ry="10" fill="#fff3cf" opacity="0.62"/>
+  <ellipse cx="308" cy="34" rx="2.1" ry="5.5" fill="#fff3cf" opacity="0.48"/>
+  <ellipse cx="398.5" cy="58" rx="2.6" ry="9" fill="#fff3cf" opacity="0.6"/>
+  <ellipse cx="484.5" cy="38" rx="2.1" ry="6" fill="#fff3cf" opacity="0.52"/>
+  <ellipse cx="565.5" cy="46" rx="2.3" ry="7" fill="#fff3cf" opacity="0.56"/>
+</svg>

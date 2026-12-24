@@ -60,6 +60,7 @@
       contact_address: 'Address', contact_name: 'Full name *', contact_send: 'Send message', contact_hours: 'Hours',
       contact_hours_val: 'Monday – Saturday: 9am – 7pm',
       cart_update: 'Update', cart_clear: 'Clear cart', cart_remove: 'Remove item',
+      filters_btn: 'Filters', filters_title: 'Filters', filters_apply: 'Apply filters', filters_reset: 'Reset', filters_clear_all: 'Clear all', products_found: 'items available', results_label: 'items',
     },
     fr: {
       nav_home: 'Accueil', nav_products: 'Produits', nav_categories: 'Catégories',
@@ -115,6 +116,7 @@
       contact_address: 'Adresse', contact_name: 'Nom complet *', contact_send: 'Envoyer le message', contact_hours: 'Horaires',
       contact_hours_val: 'Lundi – Samedi : 9h – 19h',
       cart_update: 'Mettre à jour', cart_clear: 'Vider le panier', cart_remove: 'Supprimer',
+      filters_btn: 'Filtres', filters_title: 'Filtres', filters_apply: 'Appliquer', filters_reset: 'Réinitialiser', filters_clear_all: 'Tout effacer', products_found: 'produits disponibles', results_label: 'produits',
     },
   };
 
