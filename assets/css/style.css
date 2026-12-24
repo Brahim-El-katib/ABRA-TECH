@@ -3931,7 +3931,22 @@ html.drawer-open body { overflow: hidden; }
   overflow: hidden;
 }
 .about-pillar { padding-top: 30px; }
-.review-card { padding: 28px 24px 24px; }
+.review-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 222px;
+  padding: 28px 24px 24px;
+}
+.review-card p {
+  flex: 1;
+  margin: 0;
+  line-height: 1.55;
+}
+.review-card__who {
+  margin-top: auto;
+  padding-top: 18px;
+}
 .about-cta { padding-top: 40px; }
 .newsletter-cta { padding-top: clamp(34px, 5vw, 56px); }
 .form-card { padding-top: clamp(28px, 3.6vw, 38px); }

@@ -24,18 +24,20 @@ require __DIR__ . '/../includes/header.php';
 </section>
 
 <section class="section">
-  <div class="container review-grid">
-    <?php foreach ($reviews as $r): ?>
-      <div class="review-card reveal">
-        <span class="review-card__quote">&#8221;</span>
-        <div class="review-card__stars"><?= stars_3d((float)$r['note'], 16) ?></div>
-        <p>&laquo; <?= h($r['texte']) ?> &raquo;</p>
-        <div class="review-card__who">
-          <div class="avatar"><?= h(mb_substr($r['nom'], 0, 1)) ?></div>
-          <div><b><?= h($r['nom']) ?></b><span><?= h($r['ville']) ?> &middot; <span data-i18n="verified_customer">Verified customer</span></span></div>
+  <div class="container">
+    <div class="review-grid">
+      <?php foreach ($reviews as $r): ?>
+        <div class="review-card reveal">
+          <span class="review-card__quote">&#8221;</span>
+          <div class="review-card__stars"><?= stars_3d((float)$r['note'], 16) ?></div>
+          <p>&laquo; <?= h($r['texte']) ?> &raquo;</p>
+          <div class="review-card__who">
+            <div class="avatar"><?= h(mb_substr($r['nom'], 0, 1)) ?></div>
+            <div><b><?= h($r['nom']) ?></b><span><?= h($r['ville']) ?> &middot; <span data-i18n="verified_customer">Verified customer</span></span></div>
+          </div>
         </div>
-      </div>
-    <?php endforeach; ?>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 <?php require __DIR__ . '/../includes/footer.php'; ?>
