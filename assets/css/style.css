@@ -3930,23 +3930,29 @@ html.drawer-open body { overflow: hidden; }
 .cart-summary {
   overflow: hidden;
 }
-.about-pillar,
-.review-card { padding-top: 38px; }
-.about-cta { padding-top: 48px; }
-.newsletter-cta { padding-top: clamp(46px, 5.5vw, 66px); }
-.form-card { padding-top: clamp(40px, 4.5vw, 50px); }
-.cart-summary { padding-top: 38px; }
-.order-recap { padding-top: 36px; }
+.about-pillar { padding-top: 30px; }
+.review-card { padding: 28px 24px 24px; }
+.about-cta { padding-top: 40px; }
+.newsletter-cta { padding-top: clamp(34px, 5vw, 56px); }
+.form-card { padding-top: clamp(28px, 3.6vw, 38px); }
+.cart-summary { padding-top: 26px; }
+.order-recap { padding-top: 24px; }
 
 .about-pillar > *,
 .about-cta > *,
-.review-card > *,
+.review-card > *:not(.review-card__quote),
 .newsletter-cta > *,
 .form-card > *,
 .cart-summary > *,
 .order-recap > * {
   position: relative;
   z-index: 2;
+}
+.review-card__quote {
+  position: absolute;
+  top: 4px;
+  right: 18px;
+  z-index: 1;
 }
 
 .about-card::before,
