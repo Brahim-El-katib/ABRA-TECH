@@ -3972,13 +3972,13 @@ html.drawer-open body { overflow: hidden; }
   background-size: 100% 100%;
   background-position: top center;
   transform-origin: top center;
-  /* Continuous glossy molten orange rim anchored flush at top edge; pours down on hover */
-  transform: translateY(0) scaleY(0.50);
-  opacity: 0.94;
+  /* Hidden completely at rest; pours smoothly down only on hover */
+  transform: translateY(-105%) scaleY(0.85);
+  opacity: 0;
   filter: drop-shadow(0 4px 10px rgba(255, 115, 0, 0.28));
   pointer-events: none;
   z-index: 3;
-  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
   will-change: transform, opacity;
 }
 
@@ -4004,7 +4004,7 @@ html.drawer-open body { overflow: hidden; }
 .form-card:hover::before,
 .cart-summary:hover::before,
 .order-recap:hover::before {
-  transform: translateY(0) scaleY(1.04);
+  transform: translateY(0) scaleY(1);
   opacity: 1;
 }
 
@@ -4325,7 +4325,8 @@ html.drawer-open body { overflow: hidden; }
   .cart-summary::before,
   .order-recap::before {
     transition: none;
-    transform: translateY(0) scaleY(0.50);
+    transform: translateY(-105%);
+    opacity: 0;
   }
   .filter-drawer { transition: none; }
 }
