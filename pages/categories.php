@@ -12,7 +12,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
   <div class="container">
     <div class="breadcrumb"><a href="<?= home_url() ?>" data-i18n="nav_home">Home</a> / <span data-i18n="nav_categories">Categories</span></div>
-    <h1><?= icon_3d('grid', 30) ?> <span data-i18n="cat_page_title">Browse all categories</span></h1>
+    <h1 data-i18n="cat_page_title">Browse all categories</h1>
     <p class="muted" data-i18n="cat_page_lead">From laptops to accessories, find what you need at ABRA TECH.</p>
   </div>
 </section>

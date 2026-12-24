@@ -213,7 +213,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="section__head reveal">
       <div>
-        <span class="eyebrow"><?= icon_3d('grid', 15) ?> <span data-i18n="cat_eyebrow">Categories</span></span>
+        <span class="eyebrow" data-i18n="cat_eyebrow">Categories</span>
         <h2 data-i18n="cat_title">Browse by Category</h2>
       </div>
       <a class="btn btn--ghost btn--sm" data-i18n="cat_seeall" href="<?= page_url('categories.php') ?>">See all categories</a>

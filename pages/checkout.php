@@ -6,6 +6,7 @@ $pageTitle = 'Checkout';
 
 $items = $cartManager->items();
 $total = $cartManager->totalPrice();
+$totalQty = $cartManager->totalQty();
 $orderConfirmed = null;
 $errors = [];
 $validCountries = ['Maroc', 'France', 'Espagne', 'Belgique', 'Autre'];
@@ -23,14 +24,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $notes = strip_tags(trim($_POST['notes'] ?? ''));
 
     $pays = in_array($_POST['pays'] ?? '', $validCountries, true) ? $_POST['pays'] : 'Maroc';
-
     $paiement = in_array($_POST['paiement'] ?? '', $validPayments, true) ? $_POST['paiement'] : 'Cash on delivery';
 
     if ($nom === '') $errors[] = 'Please enter your full name.';
     if ($tel === '') $errors[] = 'Please enter your phone number.';
     elseif (!preg_match('/^[0-9+\s\-()]{9,20}$/', $tel) || !preg_match('/\d{7,}/', $tel)) $errors[] = 'Please enter a valid phone number.';
     if ($ville === '') $errors[] = 'Please enter your city.';
-    if ($adresse === '') $errors[] = 'Please enter your full address.';
+    if ($adresse === '') $errors[] = 'Please enter your delivery address.';
     if (!$items) $errors[] = 'Your cart is empty — add products before completing your order.';
 
     if (!$errors) {
@@ -51,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'nom' => $nom,
             'telephone' => $tel,
             'ville' => $ville,
-            'adresse' => $adresseComplete, 
+            'adresse' => $adresseComplete,
             'paiement' => $paiement,
             'articles' => $articlesSummary,
             'total' => $total,
@@ -76,6 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$hasOptional = (old('code_postal') !== '' || old('notes') !== '');
+
 require __DIR__ . '/../includes/header.php';
 ?>
 <section class="page-head">
@@ -85,23 +87,27 @@ require __DIR__ . '/../includes/header.php';
   </div>
 </section>
 
-<section class="section">
+<section class="section checkout-section">
   <div class="container">
 
     <?php if ($orderConfirmed): ?>
       <div class="order-success reveal is-visible">
-        <div class="check"><?= icon_3d('check', 76) ?></div>
-        <h2 style="display:inline-flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;"><?= icon_3d('trophy', 30) ?> <span>Order placed successfully</span></h2>
-        <p class="muted">Thank you <?= h($orderConfirmed['nom']) ?>! Our team will contact you on WhatsApp/phone to confirm the delivery details.</p>
+        <div class="order-success__icon"><?= icon_3d('check', 44) ?></div>
+        <h2>Order confirmed</h2>
+        <p class="muted">Thanks <?= h($orderConfirmed['nom']) ?>. We'll reach out shortly to confirm delivery.</p>
+
         <div class="order-recap">
-          <div class="summary-row"><span>Order No.</span><span><b><?= h($orderConfirmed['id']) ?></b></span></div>
+          <div class="ck-recap-head">
+            <span class="ck-order-id"><?= h($orderConfirmed['id']) ?></span>
+            <span class="ck-paid-tag"><?= h($orderConfirmed['paiement']) ?></span>
+          </div>
           <div class="summary-row"><span>Phone</span><span><?= h($orderConfirmed['telephone']) ?></span></div>
-          <div class="summary-row"><span>City</span><span><?= h($orderConfirmed['ville']) ?>, <?= h($orderConfirmed['pays']) ?></span></div>
-          <div class="summary-row"><span>Payment</span><span><?= h($orderConfirmed['paiement']) ?></span></div>
+          <div class="summary-row"><span>Destination</span><span><?= h($orderConfirmed['ville']) ?>, <?= h($orderConfirmed['pays']) ?></span></div>
           <div class="summary-row total"><span>Total</span><span><?= money($orderConfirmed['total']) ?></span></div>
         </div>
+
         <div class="notfound__actions">
-          <a class="btn btn--whatsapp" href="<?= $waLink ?>" target="_blank" rel="noopener"><?= icon_3d('whatsapp', 20) ?> Confirm via WhatsApp</a>
+          <a class="btn btn--whatsapp" href="<?= $waLink ?>" target="_blank" rel="noopener"><?= icon_3d('whatsapp', 18) ?> Confirm on WhatsApp</a>
           <a class="btn btn--ghost" href="<?= home_url() ?>">Back to Home</a>
         </div>
       </div>
@@ -109,89 +115,143 @@ require __DIR__ . '/../includes/header.php';
     <?php else: ?>
 
       <?php if ($errors): ?>
-        <div class="alert alert--error"><?php foreach ($errors as $e) echo h($e) . '<br>'; ?></div>
+        <div class="alert alert--error" role="alert">
+          <?php foreach ($errors as $e) echo h($e) . '<br>'; ?>
+        </div>
       <?php endif; ?>
 
       <?php if (!$items): ?>
         <div class="empty-state">
           <h3>Your cart is empty</h3>
-          <p class="muted">Add products to your cart before checking out.</p>
+          <p class="muted">Add a product before completing checkout.</p>
           <a class="btn btn--primary" href="<?= page_url('categorie.php') ?>">Browse products</a>
         </div>
       <?php else: ?>
-      <div class="checkout-grid">
-        <form method="post" action="<?= page_url('checkout.php') ?>">
-          <h3>Delivery information</h3>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Full name *</label>
-              <input type="text" name="nom" value="<?= old('nom') ?>" required>
+      <div class="ck-layout">
+        <form method="post" action="<?= page_url('checkout.php') ?>" class="form-card ck-form reveal is-visible" novalidate>
+          <!-- Step 01: Delivery -->
+          <div class="ck-block">
+            <div class="ck-step">
+              <span class="ck-step__num">01</span>
+              <h2>Delivery</h2>
             </div>
-            <div class="form-group">
-              <label>Phone *</label>
-              <input type="tel" name="telephone" value="<?= old('telephone') ?>" required placeholder="06 XX XX XX XX" pattern="[0-9+\s\-()]{9,20}" inputmode="tel" title="Enter a valid phone number">
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>City *</label>
-              <input type="text" name="ville" value="<?= old('ville') ?>" required>
-            </div>
-            <div class="form-group">
-              <label>Country *</label>
-              <select name="pays" required>
-                <?php foreach ($validCountries as $country): ?>
-                  <option value="<?= h($country) ?>" <?= $pays === $country ? 'selected' : '' ?>><?= h($country) ?></option>
-                <?php endforeach; ?>
-              </select>
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label>Postal code</label>
-              <input type="text" name="code_postal" value="<?= old('code_postal') ?>">
-            </div>
-          </div>
-          <div class="form-group">
-            <label>Full address *</label>
-            <textarea name="adresse" rows="3" required><?= old('adresse') ?></textarea>
-          </div>
-          <div class="form-group">
-            <label>Notes (optional)</label>
-            <textarea name="notes" rows="2"><?= old('notes') ?></textarea>
-          </div>
 
-          <h3 style="margin-top:28px;">Payment method</h3>
-          <div class="pay-options">
-            <label class="pay-option">
-              <input type="radio" name="paiement" value="Cash on delivery" <?= $paiement === 'Cash on delivery' ? 'checked' : '' ?>>
-              <div><b>Cash on delivery</b><div class="muted" style="font-size:12.5px;">Pay in cash when your order arrives</div></div>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="paiement" value="Bank transfer" <?= $paiement === 'Bank transfer' ? 'checked' : '' ?>>
-              <div><b>Bank transfer</b><div class="muted" style="font-size:12.5px;">We'll send you the bank details via WhatsApp</div></div>
-            </label>
-            <label class="pay-option">
-              <input type="radio" name="paiement" value="Confirmation via WhatsApp" <?= $paiement === 'Confirmation via WhatsApp' ? 'checked' : '' ?>>
-              <div><b>Confirmation via WhatsApp</b><div class="muted" style="font-size:12.5px;">We'll finalize your order directly with you</div></div>
-            </label>
-          </div>
-
-          <button type="submit" class="btn btn--primary btn--block" style="margin-top:24px;">Confirm order</button>
-        </form>
-
-        <aside class="cart-summary">
-          <h3>Your order</h3>
-          <?php foreach ($items as $item): $p = $item['product']; ?>
-            <div class="cart-row__product" style="margin-bottom:14px;">
-              <img src="<?= asset('img/products/' . $p['image']) ?>" alt="<?= h($p['name']) ?>">
-              <div>
-                <div class="cart-row__title"><?= h($p['name']) ?></div>
-                <div class="muted" style="font-size:12.5px;">Qty: <?= (int)$item['qty'] ?> &middot; <?= money($item['subtotal']) ?></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ck-nom">Full name</label>
+                <input id="ck-nom" type="text" name="nom" value="<?= old('nom') ?>" required autocomplete="name" placeholder="Youssef Benali">
+              </div>
+              <div class="form-group">
+                <label for="ck-tel">Phone</label>
+                <input id="ck-tel" type="tel" name="telephone" value="<?= old('telephone') ?>" required autocomplete="tel" placeholder="06 XX XX XX XX" pattern="[0-9+\s\-()]{9,20}" inputmode="tel">
               </div>
             </div>
-          <?php endforeach; ?>
-          <div class="summary-row total"><span>Total</span><span><?= money($total) ?></span></div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ck-ville">City</label>
+                <input id="ck-ville" type="text" name="ville" value="<?= old('ville') ?>" required autocomplete="address-level2" placeholder="Agadir">
+              </div>
+              <div class="form-group">
+                <label for="ck-pays">Country</label>
+                <select id="ck-pays" name="pays" required autocomplete="country-name">
+                  <?php foreach ($validCountries as $country): ?>
+                    <option value="<?= h($country) ?>" <?= $pays === $country ? 'selected' : '' ?>><?= h($country) ?></option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="ck-adresse">Address</label>
+              <input id="ck-adresse" type="text" name="adresse" value="<?= old('adresse') ?>" required autocomplete="street-address" placeholder="Street, building, apartment">
+            </div>
+
+            <details class="ck-optional" <?= $hasOptional ? 'open' : '' ?>>
+              <summary>Add postal code or delivery note</summary>
+              <div class="ck-optional__body">
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="ck-cp">Postal code</label>
+                    <input id="ck-cp" type="text" name="code_postal" value="<?= old('code_postal') ?>" autocomplete="postal-code" placeholder="80000">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label for="ck-notes">Note</label>
+                    <input id="ck-notes" type="text" name="notes" value="<?= old('notes') ?>" placeholder="Call before arrival">
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Step 02: Payment -->
+          <div class="ck-block ck-block--last">
+            <div class="ck-step">
+              <span class="ck-step__num">02</span>
+              <h2>Payment</h2>
+            </div>
+
+            <div class="ck-pay-grid" role="radiogroup" aria-label="Payment method">
+              <label class="ck-pay">
+                <input type="radio" name="paiement" value="Cash on delivery" <?= $paiement === 'Cash on delivery' ? 'checked' : '' ?>>
+                <span class="ck-pay__ic"><?= icon_3d('cash', 19) ?></span>
+                <span class="ck-pay__label">Cash on delivery</span>
+                <span class="ck-pay__dot" aria-hidden="true"></span>
+              </label>
+
+              <label class="ck-pay">
+                <input type="radio" name="paiement" value="Bank transfer" <?= $paiement === 'Bank transfer' ? 'checked' : '' ?>>
+                <span class="ck-pay__ic"><?= icon_3d('card', 19) ?></span>
+                <span class="ck-pay__label">Bank transfer</span>
+                <span class="ck-pay__dot" aria-hidden="true"></span>
+              </label>
+
+              <label class="ck-pay">
+                <input type="radio" name="paiement" value="Confirmation via WhatsApp" <?= $paiement === 'Confirmation via WhatsApp' ? 'checked' : '' ?>>
+                <span class="ck-pay__ic"><?= icon_3d('whatsapp', 19) ?></span>
+                <span class="ck-pay__label">WhatsApp</span>
+                <span class="ck-pay__dot" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ck-submit">
+            <button type="submit" class="btn btn--primary btn--block btn--lg">
+              <span>Confirm order</span>
+              <span class="ck-btn-sep" aria-hidden="true">&middot;</span>
+              <span><?= money($total) ?></span>
+            </button>
+          </div>
+        </form>
+
+        <aside class="cart-summary ck-summary reveal is-visible">
+          <div class="ck-summary__head">
+            <h3>Order summary</h3>
+            <span class="fd-num"><?= (int)$totalQty ?></span>
+          </div>
+
+          <div class="ck-items">
+            <?php foreach ($items as $item): $p = $item['product']; ?>
+              <div class="ck-item">
+                <div class="ck-item__thumb">
+                  <img src="<?= asset('img/products/' . $p['image']) ?>" alt="<?= h($p['name']) ?>">
+                </div>
+                <div class="ck-item__info">
+                  <div class="ck-item__name"><?= h($p['name']) ?></div>
+                  <span class="ck-item__qty">&times; <?= (int)$item['qty'] ?></span>
+                </div>
+                <div class="ck-item__price"><?= money($item['subtotal']) ?></div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+
+          <div class="ck-totals">
+            <div class="summary-row"><span>Subtotal</span><span><?= money($total) ?></span></div>
+            <div class="summary-row"><span>Delivery</span><span class="muted">Confirmed on call</span></div>
+            <div class="summary-row total"><span>Total</span><span><?= money($total) ?></span></div>
+          </div>
+
+          <a class="ck-edit-link" href="<?= page_url('panier.php') ?>">Edit cart</a>
         </aside>
       </div>
       <?php endif; ?>

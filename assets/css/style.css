@@ -3871,15 +3871,92 @@ html.drawer-open body { overflow: hidden; }
   overflow: hidden;
   padding-top: 34px;
 }
-.about-card { padding-top: clamp(38px, 4.5vw, 52px); }
+.about-card { padding-top: clamp(42px, 4.8vw, 56px); }
+
+/* Clean Minimal Vector Icon Helpers */
+.ic { flex-shrink: 0; vertical-align: middle; }
+.stars-row { display: inline-flex; align-items: center; gap: 3px; line-height: 1; }
+.order-success__icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(42, 199, 122, 0.12);
+  border: 1px solid rgba(42, 199, 122, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   V14 — Expanded Glossy Molten Orange Drip (About, Pillars, Reviews,
+         Newsletter & ALL Form/Summary Cards — NEVER Product Cards)
+         + Clean Minimal Checkout Redesign
+   ========================================================================== */
+
+/* Base Form Card Surface (Contact & Checkout) */
+.form-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  background-image: var(--card-sheen);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  padding: clamp(28px, 3.6vw, 38px) clamp(22px, 3.2vw, 34px);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
+}
+[data-theme="light"] .form-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.06);
+}
+.form-card:hover {
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow);
+}
+
+/* Ensure drip sits cleanly across full top edge of every eligible card/form */
+.about-card,
+.about-pillar,
+.about-cta,
+.review-card,
+.newsletter-cta,
+.form-card,
+.order-recap {
+  position: relative;
+  overflow: hidden;
+}
+.cart-summary {
+  overflow: hidden;
+}
+.about-pillar,
+.review-card { padding-top: 38px; }
+.about-cta { padding-top: 48px; }
+.newsletter-cta { padding-top: clamp(46px, 5.5vw, 66px); }
+.form-card { padding-top: clamp(40px, 4.5vw, 50px); }
+.cart-summary { padding-top: 38px; }
+.order-recap { padding-top: 36px; }
+
 .about-pillar > *,
-.review-card > * {
+.about-cta > *,
+.review-card > *,
+.newsletter-cta > *,
+.form-card > *,
+.cart-summary > *,
+.order-recap > * {
   position: relative;
   z-index: 2;
 }
+
 .about-card::before,
 .about-pillar::before,
-.review-card::before {
+.about-cta::before,
+.review-card::before,
+.newsletter-cta::before,
+.form-card::before,
+.cart-summary::before,
+.order-recap::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -3895,38 +3972,360 @@ html.drawer-open body { overflow: hidden; }
   background-size: 100% 100%;
   background-position: top center;
   transform-origin: top center;
-  transform: translateY(-74%) scaleY(0.45);
-  opacity: 0.62;
+  /* Continuous glossy molten orange rim anchored flush at top edge; pours down on hover */
+  transform: translateY(0) scaleY(0.50);
+  opacity: 0.94;
   filter: drop-shadow(0 4px 10px rgba(255, 115, 0, 0.28));
   pointer-events: none;
   z-index: 3;
-  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
   will-change: transform, opacity;
 }
-.about-card::before {
+
+/* Seamless repeating drips across wide horizontal cards */
+.about-card::before,
+.about-cta::before,
+.newsletter-cta::before {
   height: 38px;
-  opacity: 0.66;
   background-repeat: repeat-x;
-  background-size: clamp(460px, 50%, 640px) 100%;
+  background-size: clamp(440px, 50%, 620px) 100%;
 }
+.form-card::before {
+  height: 34px;
+  background-repeat: repeat-x;
+  background-size: clamp(380px, 68%, 540px) 100%;
+}
+
 .about-card:hover::before,
 .about-pillar:hover::before,
-.review-card:hover::before {
-  transform: translateY(0) scaleY(1);
-  opacity: 0.96;
+.about-cta:hover::before,
+.review-card:hover::before,
+.newsletter-cta:hover::before,
+.form-card:hover::before,
+.cart-summary:hover::before,
+.order-recap:hover::before {
+  transform: translateY(0) scaleY(1.04);
+  opacity: 1;
 }
+
 [data-theme="light"] .about-card::before,
 [data-theme="light"] .about-pillar::before,
-[data-theme="light"] .review-card::before {
+[data-theme="light"] .about-cta::before,
+[data-theme="light"] .review-card::before,
+[data-theme="light"] .newsletter-cta::before,
+[data-theme="light"] .form-card::before,
+[data-theme="light"] .cart-summary::before,
+[data-theme="light"] .order-recap::before {
   filter: drop-shadow(0 4px 8px rgba(217, 98, 0, 0.24));
+}
+
+/* ---------- Minimal Professional Checkout ---------- */
+.checkout-section { padding-top: 32px; }
+.ck-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.86fr);
+  gap: 26px;
+  align-items: start;
+}
+.ck-block {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.ck-block--last {
+  padding-bottom: 0;
+  margin-bottom: 24px;
+  border-bottom: none;
+}
+.ck-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 18px;
+}
+.ck-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--orange-soft);
+  border: 1px solid var(--border-glow);
+  color: var(--orange);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.ck-step h2 {
+  font-size: 18px;
+  margin: 0;
+  letter-spacing: -0.015em;
+}
+.ck-form .form-group { margin-bottom: 14px; }
+.ck-form .form-group label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.ck-form .form-group input,
+.ck-form .form-group select {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-size: 14px;
+}
+.ck-form .form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239aa0ad' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 14px;
+}
+.ck-form,
+.ck-summary {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Collapsible Optional Fields */
+.ck-optional {
+  margin-top: 8px;
+}
+.ck-optional summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  cursor: pointer;
+  padding: 4px 0;
+  transition: color 0.18s;
+}
+.ck-optional summary::-webkit-details-marker { display: none; }
+.ck-optional summary::before {
+  content: '+';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+  line-height: 1;
+}
+.ck-optional[open] summary::before { content: '\2212'; }
+.ck-optional summary:hover { color: var(--orange); }
+.ck-optional__body {
+  padding-top: 12px;
+}
+
+/* Payment Method Selector Cards */
+.ck-pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.ck-pay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 14px 13px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), transform 0.18s var(--ease);
+}
+.ck-pay:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+.ck-pay input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.ck-pay__ic {
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+}
+.ck-pay__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+}
+.ck-pay__dot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  transition: border-color 0.18s, background 0.18s, box-shadow 0.18s;
+}
+.ck-pay:has(input:checked) {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+.ck-pay:has(input:checked) .ck-pay__ic { color: var(--orange); }
+.ck-pay:has(input:checked) .ck-pay__dot {
+  border-color: var(--orange);
+  background: var(--orange);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+.ck-btn-sep { opacity: 0.55; margin: 0 2px; }
+
+/* Order Summary Card */
+.ck-summary {
+  position: sticky;
+  top: 96px;
+  border-radius: 22px;
+  padding-left: 22px;
+  padding-right: 22px;
+  padding-bottom: 22px;
+}
+.ck-summary__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.ck-summary__head h3 { font-size: 16.5px; margin: 0; }
+.ck-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.ck-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+}
+.ck-item__thumb {
+  width: 64px;
+  aspect-ratio: 10 / 7;
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--media-bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ck-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ck-item__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-item__qty {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+.ck-item__price {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+.ck-totals {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.ck-edit-link {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+  transition: color 0.18s;
+}
+.ck-edit-link:hover { color: var(--orange); }
+
+/* Confirmed Receipt Card */
+.ck-recap-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.ck-order-id {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.ck-paid-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .ck-layout { grid-template-columns: minmax(0, 1fr); }
+  .ck-summary { position: static; order: -1; }
+}
+@media (max-width: 640px) {
+  .ck-pay-grid { grid-template-columns: minmax(0, 1fr); }
+  .ck-pay {
+    flex-direction: row;
+    align-items: center;
+    padding: 13px 40px 13px 14px;
+  }
+  .ck-pay__dot { top: 50%; transform: translateY(-50%); }
+  .ck-item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; }
+  .ck-item__thumb { width: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .about-card::before,
   .about-pillar::before,
-  .review-card::before {
+  .about-cta::before,
+  .review-card::before,
+  .newsletter-cta::before,
+  .form-card::before,
+  .cart-summary::before,
+  .order-recap::before {
     transition: none;
-    transform: translateY(-60%) scaleY(0.5);
+    transform: translateY(0) scaleY(0.50);
   }
   .filter-drawer { transition: none; }
 }

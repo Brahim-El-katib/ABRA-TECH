@@ -18,7 +18,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="page-head">
   <div class="container">
     <div class="breadcrumb"><a href="<?= home_url() ?>" data-i18n="nav_home">Home</a> / <span data-i18n="nav_reviews">Reviews</span></div>
-    <h1><?= icon_3d('award', 32) ?> What our customers are saying</h1>
+    <h1>What our customers are saying</h1>
     <p class="muted" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><?= stars_3d(5, 16) ?> <span>4.8/5 &middot; from over 1,200 happy customers all over Morocco</span></p>
   </div>
 </section>

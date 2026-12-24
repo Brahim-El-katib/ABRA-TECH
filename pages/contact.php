@@ -53,7 +53,7 @@ require __DIR__ . '/../includes/header.php';
       </div>
     </div>
 
-    <form method="post" action="<?= page_url('contact.php') ?>" class="reveal">
+    <form method="post" action="<?= page_url('contact.php') ?>" class="form-card reveal">
       <div class="form-group">
         <label data-i18n="contact_name">Full name *</label>
         <input type="text" name="nom" required>
