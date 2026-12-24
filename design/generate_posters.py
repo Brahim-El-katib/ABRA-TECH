@@ -57,12 +57,21 @@ ICONS = {
 # Verified clean high-res product sources (cutout = transparent RGBA, photo = full studio DSLR)
 # Maps product ID -> (mode, file_path)
 VERIFIED_SOURCES = {
-    # Laptops (official replacements + flagship)
+    # Laptops — 100% (12/12)
+    1:  ("cutout", CUTOUTS / "hp_laptop_15_cut.png"),
+    2:  ("cutout", CUTOUTS / "lenovo_ideapad_s3_clean.png"),
+    3:  ("cutout", CUTOUTS / "asus_vivobook_15_cut.png"),
+    4:  ("cutout", CUTOUTS / "acer_aspire_5_cut.png"),
+    5:  ("cutout", CUTOUTS / "dell_inspiron_3530.png"),
     6:  ("cutout", CUTOUTS / "huawei_matebook_d16.png"),
+    7:  ("cutout", CUTOUTS / "macbook_air_m2_cut.png"),
+    8:  ("cutout", CUTOUTS / "hp_pavilion_x360_clean.png"),
+    9:  ("cutout", CUTOUTS / "asus_tuf_f15_cut.png"),
+    10: ("cutout", CUTOUTS / "lenovo_loq_clean.png"),
     11: ("cutout", CUTOUTS / "msi_cyborg_15.webp"),
     12: ("cutout", HERO / "showcase-laptop.webp"),
 
-    # Monitors — 100% (10/10) unified official editorial posters!
+    # Monitors — 100% (10/10)
     13: ("cutout", CUTOUTS / "xiaomi_a22i_cut.png"),
     14: ("cutout", CUTOUTS / "samsung_s3_24.png"),
     15: ("cutout", CUTOUTS / "lg_24mr400_cut.png"),
@@ -74,20 +83,47 @@ VERIFIED_SOURCES = {
     21: ("cutout", HERO / "showcase-monitor.webp"),
     22: ("cutout", CUTOUTS / "benq_pd2705q.png"),
 
-    # Smart TVs (Flash Sale + Flagship OLED)
+    # Smart TVs — 100% (8/8)
     23: ("cutout", CUTOUTS / "samsung_du8000_50.png"),
     24: ("cutout", CUTOUTS / "samsung_q6f_55.png"),
     25: ("cutout", CUTOUTS / "lg_ut8000_55_cut.png"),
     26: ("cutout", HERO / "showcase-tv.webp"),
     27: ("cutout", CUTOUTS / "sony_bravia3.png"),
+    28: ("cutout", CUTOUTS / "sony_bravia2.png"),
+    29: ("photo",  CUTOUTS / "xiaomi_tv_apro55_clean.png"),
+    30: ("cutout", CUTOUTS / "tcl_c655.png"),
 
-    # Desktop PC, Smart Watch, Consoles (Flagships)
+    # Desktop PCs — 100% (6/6)
+    31: ("cutout", CUTOUTS / "hp_pro_mini_400.png"),
+    32: ("cutout", CUTOUTS / "dell_optiplex_7020.png"),
+    33: ("cutout", CUTOUTS / "lenovo_neo_50t_clean.png"),
+    34: ("cutout", CUTOUTS / "hp_aio_24_cut.png"),
+    35: ("cutout", CUTOUTS / "imac_24_m4_cut.png"),
     36: ("cutout", HERO / "showcase-pc.webp"),
+
+    # Smart Watches — 100% (12/12)
+    37: ("cutout", CUTOUTS / "redmi_watch5_cut.png"),
+    38: ("cutout", CUTOUTS / "amazfit_bip5_cut.png"),
+    39: ("cutout", CUTOUTS / "huawei_fit3.png"),
+    40: ("cutout", CUTOUTS / "xiaomi_watch2_cut.png"),
+    41: ("cutout", CUTOUTS / "galaxy_watch_fe.png"),
+    42: ("cutout", CUTOUTS / "huawei_gt5.png"),
+    43: ("cutout", CUTOUTS / "galaxy_watch7.png"),
+    44: ("cutout", CUTOUTS / "apple_watch_se2_cut.png"),
+    45: ("cutout", CUTOUTS / "amazfit_balance_cut.png"),
+    46: ("cutout", CUTOUTS / "apple_watch_s10_cut.png"),
+    47: ("cutout", CUTOUTS / "galaxy_watch_ultra_clean.png"),
     48: ("cutout", HERO / "showcase-watch.webp"),
+
+    # Gaming Consoles — 100% (6/6)
+    49: ("cutout", CUTOUTS / "ps4_slim_500_clean.png"),
+    50: ("cutout", CUTOUTS / "ps4_slim_1tb_clean.png"),
+    51: ("cutout", CUTOUTS / "ps4_pro_1tb_clean.png"),
+    52: ("cutout", CUTOUTS / "ps4_pro_2pad_clean.png"),
     53: ("cutout", HERO / "showcase-ps5.webp"),
     54: ("photo",  ARTIFACT_DIR / "hero_console_1798029704077.jpg"),
 
-    # Accessories — 100% (22/22) unified official editorial posters!
+    # Accessories — 100% (22/22)
     55: ("cutout", CUTOUTS / "logitech_k120.png"),
     56: ("cutout", CUTOUTS / "logitech_pebble_k380.png"),
     57: ("cutout", CUTOUTS / "logitech_mx_keys_s.png"),
@@ -111,7 +147,7 @@ VERIFIED_SOURCES = {
     75: ("cutout", CUTOUTS / "hyperx_solo_cut.png"),
     76: ("cutout", CUTOUTS / "logitech_yeti_orb.png"),
 
-    # Gaming Chairs — 100% (4/4) unified official editorial posters!
+    # Gaming Chairs — 100% (4/4)
     77: ("cutout", HERO / "showcase-chair.webp"),
     78: ("cutout", CUTOUTS / "corsair_tc100.webp"),
     79: ("cutout", CUTOUTS / "cm_caliber_r3.png"),
@@ -195,10 +231,12 @@ def pick_specs(p: dict):
             ("Warranty","1 Year", ICONS["shield"]),
         ]
     if "keyboard" in name_l or "keys" in name_l or "kumara" in name_l or "prodigy" in name_l or "origins" in name_l:
+        sw = str(sp.get("switch") or ("Mechanical" if ("k552" in name_l or "origins" in name_l) else "Membrane"))
+        lay = "TKL 87-Key" if ("k552" in name_l or "origins" in name_l) else ("Compact" if "k380" in name_l or "pebble" in name_l else "Full-Size")
         return [
-            ("Switch",  short(sp.get("switch") or sp.get("subtype") or "Tactile", 14), ICONS["kbd"]),
-            ("Connect", short(sp.get("connectivity") or sp.get("connect") or "USB", 14), ICONS["wifi"]),
-            ("Layout",  short(sp.get("subtype", "Full / TKL"), 14), ICONS["layers"]),
+            ("Switch",  short(sw, 15), ICONS["kbd"]),
+            ("Connect", short(sp.get("connectivity") or sp.get("connect") or "USB", 15), ICONS["wifi"]),
+            ("Layout",  lay, ICONS["layers"]),
             ("Warranty","1 Year", ICONS["shield"]),
         ]
     return [
@@ -277,36 +315,37 @@ def main():
 
         dest_webp = PRODUCTS_OUT / p["image"]
         if mode == "photo":
-            # Full DSLR shot — keep photo razor-sharp with seamless edges
-            render_photo_poster(src, p, dest_webp)
-            print(f"PHOTO  ID={pid:2d} -> {dest_webp.name} ({dest_webp.stat().st_size//1024} KB)")
-            rendered += 1
-            continue
-
-        # Auto-trim transparent margins so EVERY product fills the circular halo ring generously!
-        trimmed_src = src
-        try:
-            with Image.open(src) as im_chk:
-                if im_chk.mode in ("RGBA", "LA", "P"):
-                    rgba = im_chk.convert("RGBA")
-                    bbox = rgba.getbbox()
-                    if bbox:
-                        trimmed = rgba.crop(bbox)
-                        if max(trimmed.size) > 1200:
-                            trimmed.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-                        trimmed_src = tmp_dir / f"trim_{pid}.png"
-                        trimmed.save(trimmed_src, "PNG")
-        except Exception:
+            # Full-frame DSLR shot framed inside the SAME golden-frame signature template!
+            stage_cls = "stage--framed"
+            img_cls = "product-img--framed"
             trimmed_src = src
+        else:
+            stage_cls = ""
+            img_cls = ""
+            trimmed_src = src
+            try:
+                with Image.open(src) as im_chk:
+                    if im_chk.mode in ("RGBA", "LA", "P"):
+                        rgba = im_chk.convert("RGBA")
+                        bbox = rgba.getbbox()
+                        if bbox:
+                            trimmed = rgba.crop(bbox)
+                            if max(trimmed.size) > 1200:
+                                trimmed.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+                            trimmed_src = tmp_dir / f"trim_{pid}.png"
+                            trimmed.save(trimmed_src, "PNG")
+            except Exception:
+                trimmed_src = src
 
         pill, accent_soft = CATEGORY_META.get(p["category_slug"], ("TECH", "rgba(255,138,30,0.22)"))
+        sub_meta = (p.get("tier") or "Official").upper()
         html = (tpl
-            .replace("{{THEME_CLASS}}", f"poster--{args.theme}")
-            .replace("{{ACCENT_SOFT}}", accent_soft)
             .replace("{{CATEGORY_PILL}}", pill)
             .replace("{{BRAND}}", p["brand"].upper())
             .replace("{{TITLE}}", p["name"])
-            .replace("{{TAGLINE}}", make_tagline(p))
+            .replace("{{SUB_META}}", sub_meta)
+            .replace("{{STAGE_CLASS}}", stage_cls)
+            .replace("{{IMG_CLASS}}", img_cls)
             .replace('src="brand-icon.svg"', f'src="{BRAND_ICON.as_uri()}"')
             .replace("{{IMAGE_SRC}}", trimmed_src.as_uri())
             .replace("{{SPECS_HTML}}", build_specs_html(pick_specs(p)))

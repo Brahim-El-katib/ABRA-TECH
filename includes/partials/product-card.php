@@ -9,7 +9,7 @@ $discount = discount_percent($p);
   <div class="product-card__media">
     <?php if ($discount > 0): ?><span class="discount-tag">-<?= $discount ?>%</span><?php endif; ?>
     <a href="<?= product_url($p) ?>" aria-label="<?= h($p['name']) ?>">
-      <img src="<?= asset('img/products/' . $p['image']) ?>" alt="<?= h($p['name']) ?>" loading="lazy" decoding="async">
+      <img src="<?= asset('img/products/' . $p['image']) ?>?v=14" alt="<?= h($p['name']) ?>" loading="lazy" decoding="async">
     </a>
   </div>
   <div class="product-card__meta-row">

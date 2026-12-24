@@ -54,7 +54,7 @@ require __DIR__ . '/../includes/header.php';
     <div class="product-detail">
       <div class="product-detail__media reveal is-visible">
         <?php if ($discount > 0): ?><span class="discount-tag">-<?= $discount ?>%</span><?php endif; ?>
-        <img id="mainProductImage" src="<?= asset('img/products/' . $product['image']) ?>" alt="<?= h($product['name']) ?>">
+        <img id="mainProductImage" src="<?= asset('img/products/' . $product['image']) ?>?v=14" alt="<?= h($product['name']) ?>">
       </div>
 
       <div class="product-detail__info reveal is-visible">
