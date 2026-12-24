@@ -3,6 +3,69 @@
 
   var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* 0. First-Visit-Only Cinematic 3D Intro + Replay Button --------------- */
+  var cinIntro = document.getElementById('cinIntro');
+  var introReplayBtn = document.getElementById('introReplayBtn');
+  if (cinIntro) {
+    var skipBoot = document.documentElement.classList.contains('intro-skip-boot');
+    var introTimer = null;
+    var introTemplateHtml = cinIntro.outerHTML;
+
+    var startIntroInstance = function (el) {
+      if (introTimer) clearTimeout(introTimer);
+      document.documentElement.classList.remove('intro-skip-boot');
+      document.documentElement.classList.add('intro-playing');
+
+      var finishIntro = function (instant) {
+        if (introTimer) clearTimeout(introTimer);
+        document.documentElement.classList.remove('intro-playing');
+        if (instant) {
+          el.classList.add('is-gone');
+          return;
+        }
+        el.classList.add('is-leaving');
+        setTimeout(function () {
+          el.classList.add('is-gone');
+        }, 540);
+      };
+
+      introTimer = setTimeout(function () { finishIntro(false); }, 6900);
+      var skipBtn = el.querySelector('#cinIntroSkip');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function () { finishIntro(false); });
+      }
+      var onIntroEsc = function (e) {
+        if (e.key === 'Escape' && !el.classList.contains('is-leaving') && !el.classList.contains('is-gone')) {
+          finishIntro(false);
+          document.removeEventListener('keydown', onIntroEsc);
+        }
+      };
+      document.addEventListener('keydown', onIntroEsc);
+    };
+
+    try { localStorage.setItem('abratech-intro-seen', '1'); } catch (e) {}
+
+    if (skipBoot || prefersReduced) {
+      cinIntro.classList.add('is-gone');
+    } else {
+      startIntroInstance(cinIntro);
+    }
+
+    if (introReplayBtn) {
+      introReplayBtn.addEventListener('click', function () {
+        var current = document.getElementById('cinIntro');
+        var wrap = document.createElement('div');
+        wrap.innerHTML = introTemplateHtml;
+        var fresh = wrap.firstElementChild;
+        if (current && fresh) {
+          current.parentNode.replaceChild(fresh, current);
+          cinIntro = fresh;
+          startIntroInstance(fresh);
+        }
+      });
+    }
+  }
+
   /* 1. Theme toggle ------------------------------------------------------ */
   var root = document.documentElement;
   var themeBtn = document.getElementById('themeToggle');

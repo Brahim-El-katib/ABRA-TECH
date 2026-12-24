@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="<?= h($stylesheetUrl ?? asset('css/style.css')) ?>?v=13">
+<link rel="stylesheet" href="<?= h($stylesheetUrl ?? asset('css/style.css')) ?>?v=19">
 <script>
   (function () {
     var saved = localStorage.getItem('abratech-theme');
@@ -22,10 +22,22 @@
       document.documentElement.setAttribute('lang', lang);
       document.documentElement.setAttribute('dir', 'ltr');
     }
+    // Play the intro only on the first visit in this browser.
+    var seenIntro = false;
+    try { seenIntro = localStorage.getItem('abratech-intro-seen') === '1'; } catch (e) {}
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || seenIntro) {
+      document.documentElement.classList.add('intro-skip-boot');
+    } else if (<?= ($activePage ?? '') === 'home' ? 'true' : 'false' ?>) {
+      document.documentElement.classList.add('intro-playing');
+    }
   })();
 </script>
 </head>
 <body>
+<?php if (($activePage ?? '') === 'home'): ?>
+  <?php require __DIR__ . '/intro.php'; ?>
+<?php endif; ?>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
@@ -67,6 +79,14 @@
       </ul>
 
       <div class="nav-actions">
+        <?php if (($activePage ?? '') === 'home'): ?>
+        <button type="button" class="icon-btn nav-intro-btn" id="introReplayBtn" aria-label="Play intro" data-i18n-title="intro_replay" title="Replay intro">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14Z"/>
+          </svg>
+        </button>
+        <?php endif; ?>
+
         <button type="button" class="icon-btn nav-search-btn" id="searchOpen" aria-label="Search products" title="Search (/)">
           <?= icon_3d('search', 18) ?>
         </button>
