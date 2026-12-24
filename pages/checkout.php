@@ -3,6 +3,7 @@ define('BASE', '../');
 require_once __DIR__ . '/../includes/db.php';
 $activePage = 'products';
 $pageTitle = 'Checkout';
+$pageNoIndex = true;
 
 $items = $cartManager->items();
 $total = $cartManager->totalPrice();

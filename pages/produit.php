@@ -16,6 +16,8 @@ if (!$product) {
 }
 
 $pageTitle = $product['name'];
+$pageDescription = $product['name'] . ' by ' . $product['brand'] . ' — ' . money($product['sale_price']) . ' at ABRA TECH Morocco. 100% authentic with 1-year warranty and fast delivery.';
+$pageOgImage = (defined('SITE_URL') ? SITE_URL : 'https://abratech.rf.gd') . '/assets/img/products/' . rawurlencode($product['image']);
 $discount = discount_percent($product);
 $related = $productManager->related($product, 4);
 $waMessage = product_whatsapp_message($product);

@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+
+# Block private/internal directories and transactional endpoints
+Disallow: /data/
+Disallow: /includes/
+Disallow: /design/
+Disallow: /pages/panier.php
+Disallow: /pages/checkout.php
+Disallow: /pages/newsletter.php
+
+Sitemap: https://abratech.rf.gd/sitemap.xml

@@ -1,10 +1,92 @@
+<?php
+$seoBaseUrl = defined('SITE_URL') ? SITE_URL : 'https://abratech.rf.gd';
+$seoTitle = isset($pageTitle) ? h($pageTitle) . ' – ' . SITE_NAME : SITE_NAME . ' | ' . SITE_TAGLINE . ' – Laptops, PS5, Monitors & Gaming in Morocco';
+$seoDesc = isset($pageDescription) && $pageDescription !== ''
+  ? h($pageDescription)
+  : 'ABRA TECH (ABRATECH) — Curated laptops, PlayStation 5, gaming PCs, monitors, Smart TVs, smart watches & pro accessories in Agadir, Morocco. Honest pricing & fast delivery.';
+$seoRobots = !empty($pageNoIndex) ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+$reqUri = (string)($_SERVER['REQUEST_URI'] ?? '/');
+$reqPath = parse_url($reqUri, PHP_URL_PATH) ?: '/';
+$canonicalUrl = $seoBaseUrl . ($reqPath === '/index.php' ? '/' : $reqPath);
+$isProductPage = str_ends_with($reqPath, '/produit.php');
+if ($isProductPage && !empty($_GET['slug']) && is_string($_GET['slug'])) {
+  $canonicalUrl .= '?slug=' . rawurlencode($_GET['slug']);
+} elseif (($activePage ?? '') === 'products' && !empty($_GET['cat']) && is_string($_GET['cat'])) {
+  $canonicalUrl .= '?cat=' . rawurlencode($_GET['cat']);
+}
+$seoImage = isset($pageOgImage) && $pageOgImage !== ''
+  ? $pageOgImage
+  : $seoBaseUrl . '/assets/img/logo/ABRA-TECH-icon.png';
+?>
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= isset($pageTitle) ? h($pageTitle) . ' – ' . SITE_NAME : SITE_NAME . ' | ' . SITE_TAGLINE ?></title>
-<meta name="description" content="ABRA TECH – Laptops, monitors, Smart TVs, desktop PCs, smart watches, consoles and accessories at the best price in Morocco.">
+<title><?= $seoTitle ?></title>
+<meta name="description" content="<?= $seoDesc ?>">
+<meta name="robots" content="<?= $seoRobots ?>">
+<meta name="author" content="ABRA TECH – Brahim El Katib">
+<meta name="theme-color" content="#0b0c10">
+<link rel="canonical" href="<?= h($canonicalUrl) ?>">
+
+<!-- Open Graph / WhatsApp / Social Preview -->
+<meta property="og:type" content="<?= $isProductPage ? 'product' : 'website' ?>">
+<meta property="og:site_name" content="ABRA TECH">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="<?= $seoTitle ?>">
+<meta property="og:description" content="<?= $seoDesc ?>">
+<meta property="og:url" content="<?= h($canonicalUrl) ?>">
+<meta property="og:image" content="<?= h($seoImage) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<?= $seoTitle ?>">
+<meta name="twitter:description" content="<?= $seoDesc ?>">
+<meta name="twitter:image" content="<?= h($seoImage) ?>">
+
+<?php if (($activePage ?? '') === 'home'):
+  $ldOrg = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+      [
+        '@type' => 'Store',
+        '@id' => $seoBaseUrl . '/#store',
+        'name' => 'ABRA TECH',
+        'alternateName' => ['ABRATECH', 'Abra Tech Morocco'],
+        'url' => $seoBaseUrl . '/',
+        'logo' => $seoBaseUrl . '/assets/img/logo/ABRA-TECH-icon.png',
+        'image' => $seoBaseUrl . '/assets/img/logo/ABRA-TECH-icon.png',
+        'description' => 'Curated laptops, PlayStation 5, gaming setups, monitors, Smart TVs, smart watches and pro accessories in Morocco.',
+        'telephone' => CONTACT_PHONE_DISPLAY,
+        'email' => CONTACT_EMAIL,
+        'priceRange' => '$$',
+        'address' => [
+          '@type' => 'PostalAddress',
+          'addressLocality' => 'Agadir',
+          'postalCode' => '80000',
+          'addressCountry' => 'MA',
+        ],
+        'sameAs' => [
+          'https://github.com/Brahim-El-katib',
+        ],
+      ],
+      [
+        '@type' => 'WebSite',
+        '@id' => $seoBaseUrl . '/#website',
+        'url' => $seoBaseUrl . '/',
+        'name' => 'ABRA TECH',
+        'alternateName' => 'ABRATECH',
+        'potentialAction' => [
+          '@type' => 'SearchAction',
+          'target' => $seoBaseUrl . '/pages/categorie.php?q={search_term_string}',
+          'query-input' => 'required name=search_term_string',
+        ],
+      ],
+    ],
+  ];
+?>
+<script type="application/ld+json"><?= json_encode($ldOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<?php endif; ?>
+
 <link rel="icon" type="image/svg+xml" href="<?= asset('img/logo/ABRA-TECH-favicon.svg') ?>">
 <link rel="icon" href="<?= asset('img/logo/ABRA-TECH-icon.png') ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">

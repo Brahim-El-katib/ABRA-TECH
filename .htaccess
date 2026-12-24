@@ -19,7 +19,7 @@ AddDefaultCharset UTF-8
   </IfModule>
 </FilesMatch>
 
-# Block direct access to sensitive file types
+# Block direct access to sensitive file types (allow public robots.txt)
 <FilesMatch "\.(csv|txt|log|bak|sql|ini|sh|py|md|yml|yaml|lock)$">
   <IfModule mod_authz_core.c>
     Require all denied
@@ -29,6 +29,16 @@ AddDefaultCharset UTF-8
     Deny from all
   </IfModule>
 </FilesMatch>
+
+<Files "robots.txt">
+  <IfModule mod_authz_core.c>
+    Require all granted
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Allow from all
+  </IfModule>
+</Files>
 
 # Block direct browsing of internal directories (defense-in-depth)
 <IfModule mod_rewrite.c>

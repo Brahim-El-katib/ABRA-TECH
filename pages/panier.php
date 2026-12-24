@@ -3,6 +3,7 @@ define('BASE', '../');
 require_once __DIR__ . '/../includes/db.php';
 $activePage = 'products';
 $pageTitle = 'Cart';
+$pageNoIndex = true;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$session->verifyCsrf($_POST['_csrf'] ?? null)) {
